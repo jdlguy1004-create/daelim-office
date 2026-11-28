@@ -378,7 +378,7 @@
     html[data-view="side"] .emp-list{padding:2px 8px 6px}
     html[data-view="stack"] .emp-list{
       padding:0 12px 12px;gap:6px;
-      display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(72px,1fr);
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(72px,1fr);
       align-content:stretch;
     }
     html[data-view="stack"] .emp{min-height:0;height:100%}
@@ -463,6 +463,115 @@
     .screen-lbl{display:none}
     .emp-msg{font-size:9px}
   }
+  /* =====================================================================
+     직원 관리 (추가 · 수정 · 삭제)
+     ===================================================================== */
+  .side-acts{display:flex;align-items:center;gap:6px;flex:none}
+  .btn-add{
+    width:28px;height:28px;flex:none;display:grid;place-items:center;padding:0;
+    border-radius:999px;border:1px solid #E2DBF3;background:#fff;color:#5B4C86;
+    font:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer;
+    box-shadow:0 1px 2px rgba(50,40,70,.06);transition:transform .15s,background .15s,border-color .15s;
+  }
+  .btn-add:hover{background:#F4F0FD;border-color:#D3C5EA}
+  .btn-add:active{transform:scale(.94)}
+
+  .emp-edit{
+    flex:none;align-self:center;width:26px;height:26px;display:grid;place-items:center;
+    border:1px solid #EDE7F5;background:#fff;border-radius:9px;color:#8B8499;
+    font:inherit;font-size:12px;line-height:1;cursor:pointer;opacity:.75;padding:0;
+    transition:opacity .15s,background .15s,color .15s,transform .15s;
+  }
+  .emp-edit:hover{opacity:1;background:#F6F2FC;color:#5B4C86}
+  .emp-edit:active{transform:scale(.94)}
+  .emp:focus-visible{outline:2px solid #B9A6DC;outline-offset:2px}
+  html[data-view="side"] .emp-edit{opacity:.35}
+  html[data-view="side"] .emp:hover .emp-edit,
+  html[data-view="side"] .emp:focus-within .emp-edit,
+  html[data-view="side"] .emp.sel .emp-edit{opacity:.9}
+  @media (hover:none){html[data-view="side"] .emp-edit{opacity:.7}}
+
+  .sheet-wrap{position:fixed;inset:0;z-index:90;display:none}
+  .sheet-wrap.open{display:block}
+  .sheet-back{position:absolute;inset:0;background:rgba(30,24,44,.44);animation:fadeIn .18s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 32px);
+    display:flex;flex-direction:column;background:#FCFBFE;border:1px solid #EFEAF7;
+    border-radius:22px;box-shadow:0 30px 70px rgba(25,18,45,.42);overflow:hidden;
+    animation:popIn .2s ease;
+  }
+  @keyframes popIn{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .sheet-head{display:flex;align-items:center;gap:8px;padding:13px 14px 0;flex:none}
+  .sheet-head b{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
+  .sheet-x{
+    margin-left:auto;width:26px;height:26px;border-radius:8px;border:0;background:#F3F0F8;
+    color:#6F6880;font:inherit;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;flex:none;
+  }
+  .sheet-x:hover{background:#EBE5F4}
+  .sheet-sub{margin:0;padding:7px 14px 10px;font-size:10.5px;line-height:1.5;color:#8B8499;border-bottom:1px solid #F1ECF8;flex:none}
+  .sheet-body{padding:12px 14px 14px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:11px}
+  .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .fld > label{font-size:10px;font-weight:800;color:#7C7590;letter-spacing:-.2px;display:flex;align-items:baseline;gap:4px}
+  .fld > label .hint{font-weight:700;color:#B3ACBF}
+  .fld input[type=text],.fld select{
+    width:100%;font:inherit;font-size:12.5px;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .fld input[type=text]::placeholder{color:#BDB6C8;font-size:11px}
+  .fld input[type=text]:focus,.fld select:focus{border-color:#D6C9EA;box-shadow:0 0 0 3px rgba(170,150,215,.14);outline:none}
+  .fld input[type=text].bad{border-color:#EFA3B4;box-shadow:0 0 0 3px rgba(239,143,166,.15)}
+  .emoji-grid{display:flex;flex-wrap:wrap;gap:5px}
+  .ej{
+    width:32px;height:32px;flex:none;border-radius:10px;border:1px solid #EDE7F5;background:#fff;
+    font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;
+    transition:transform .12s,border-color .15s,background .15s;
+  }
+  .ej:hover{background:#F7F3FD}
+  .ej.on{border-color:#B9A6DC;background:#F2ECFA;box-shadow:0 0 0 2px rgba(185,166,220,.26)}
+  .swatches{display:flex;flex-wrap:wrap;gap:7px}
+  .sw{
+    width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c);
+    cursor:pointer;padding:0;box-shadow:0 0 0 1px #E9E5F0;transition:transform .12s,box-shadow .15s;
+  }
+  .sw:hover{transform:scale(1.06)}
+  .sw.on{box-shadow:0 0 0 2px #8A76C0}
+  .seg{display:flex;gap:5px;background:#F3F0F8;border-radius:11px;padding:3px}
+  .seg button{
+    flex:1;font:inherit;font-size:11px;font-weight:800;color:#8B8499;background:transparent;border:0;
+    border-radius:9px;padding:7px 4px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(50,40,70,.10)}
+  .chk{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#6F6880;cursor:pointer}
+  .chk input{width:15px;height:15px;accent-color:#7A5BA8;flex:none}
+  .sheet-confirm{display:none;align-items:center;gap:6px;padding:9px 14px;background:#FDF3F6;border-top:1px solid #F6DFE5;flex-wrap:wrap}
+  .sheet-confirm.open{display:flex}
+  .sheet-confirm p{margin:0;font-size:11px;font-weight:700;color:#8A4B5C;flex:1;min-width:130px;line-height:1.45}
+  .sheet-foot{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none;
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid #F1ECF8;background:#FBF9FE;
+  }
+  .sheet-foot .grow{flex:1;min-width:0}
+  .btn.danger{background:#FDECF0;color:#BF4760;border-color:#F7D6DE}
+  .btn.danger:hover{background:#FBE1E8}
+  .btn.lnk{background:transparent;border-color:transparent;color:#8B8499;text-decoration:underline;font-size:10px;padding:6px 4px}
+  .btn.lnk:hover{color:#5B4C86}
+
+  @media (max-width:560px){
+    .sheet{
+      left:0;right:0;bottom:0;top:auto;transform:none;width:auto;
+      max-height:92dvh;border-radius:20px 20px 0 0;border-bottom:0;
+      animation:slideUp .22s ease;
+    }
+    @keyframes slideUp{from{transform:translateY(16px);opacity:.5}to{transform:translateY(0);opacity:1}}
+    .sheet-head{padding-top:14px}
+    .fld input[type=text],.fld select{font-size:13.5px;padding:10px 11px}
+    .sheet-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   }
@@ -488,7 +597,10 @@
 
       <div class="side-top">
         <div class="side-title">직원 출근 <b><span id="workCount">5</span><span class="cnt">/<span id="allCount">6</span></span></b></div>
-        <button class="btn-mini" id="allBtn">전체 퇴근</button>
+        <div class="side-acts">
+          <button class="btn-add" id="addStaff" type="button" aria-label="직원 추가" title="직원 추가">+</button>
+          <button class="btn-mini" id="allBtn">전체 퇴근</button>
+        </div>
       </div>
     </div>
 
@@ -554,13 +666,77 @@
   </main>
 </div>
 
+<!-- 직원 추가 · 수정 · 삭제 -->
+<div class="sheet-wrap" id="staffSheet" aria-hidden="true">
+  <div class="sheet-back" data-close></div>
+  <form class="sheet" id="staffForm" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <b id="sheetTitle">직원 추가</b>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-sub" id="sheetSub">새 직원의 이름과 하는 일을 정해 주세요.</p>
+    <div class="sheet-body">
+      <div class="fld">
+        <label for="fName">이름</label>
+        <input id="fName" type="text" maxlength="20" placeholder="예: 틱톡 매니저" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="fRole">역할 · 부서</label>
+        <input id="fRole" type="text" maxlength="24" placeholder="예: 틱톡 · 쇼츠" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="fMsg">상태 메시지 <span class="hint">업무 내용</span></label>
+        <input id="fMsg" type="text" maxlength="80" placeholder="예: 트렌드 쇼츠 제작 · 예약 업로드 대기" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="fBubble">말풍선 문구 <span class="hint">오피스 맵에 표시</span></label>
+        <input id="fBubble" type="text" maxlength="40" placeholder="예: 오늘 숏폼 3편 올렸어요!" autocomplete="off">
+        <label class="chk" style="margin-top:2px"><input type="checkbox" id="fBubbleOn"> 맵에 말풍선 표시</label>
+      </div>
+      <div class="fld">
+        <label>아이콘</label>
+        <div class="emoji-grid" id="emojiGrid"></div>
+        <input id="fEmoji" type="text" maxlength="4" placeholder="직접 입력 (이모지 1개)" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label>색상 테마</label>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="fld">
+        <label>근무 상태</label>
+        <div class="seg" id="workSeg">
+          <button type="button" data-work="1">일하는 중</button>
+          <button type="button" data-work="0">쉬는 중</button>
+        </div>
+      </div>
+      <div class="fld">
+        <label for="fSpot">자리</label>
+        <select id="fSpot"></select>
+      </div>
+    </div>
+    <div class="sheet-confirm" id="sheetConfirm">
+      <p id="confirmText"></p>
+      <button class="btn danger" type="button" id="confirmYes">삭제</button>
+      <button class="btn ghost" type="button" id="confirmNo">취소</button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn danger" type="button" id="staffDel">삭제</button>
+      <button class="btn lnk" type="button" id="staffReset">기본값 복원</button>
+      <span class="grow"></span>
+      <button class="btn ghost" type="button" data-close>취소</button>
+      <button class="btn dark" type="submit">저장</button>
+    </div>
+  </form>
+</div>
+
 <noscript><p style="position:fixed;bottom:0;left:0;right:0;background:#2B2733;color:#fff;padding:10px;text-align:center;font-size:12px;margin:0">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
 <script>
 (function(){
   "use strict";
 
-  var EMPS = [
+  function defaultEmps(){
+    return [
     {
       id:"tofu", short:"두부", name:"비서 두부", role:"본부장 · 총괄", emoji:"ㄷ", tofu:true,
       av:"#FBE3A2", dot:"#E2A93B", working:true,
@@ -647,7 +823,122 @@
         ["13:05","idle","새 메모 대기 중", "now"]
       ]
     }
+    ];
+  }
+
+  /* =====================================================================
+     직원 데이터 — localStorage 저장 · 복원
+     ===================================================================== */
+  var STORE_KEY = "daelim_office_staff_v1";
+
+  /* 자리 프리셋 (오피스 맵 원본 1536×1024 기준 %) */
+  var SPOT_PRESETS = [
+    { label:"데스크 · 왼쪽", x:26, y:60 },
+    { label:"데스크 · 가운데", x:44, y:58 },
+    { label:"데스크 · 오른쪽", x:62, y:62 },
+    { label:"데스크 · 앞줄", x:38, y:74 },
+    { label:"라운지", x:17, y:54 },
+    { label:"탕비실", x:47, y:30 },
+    { label:"회의실", x:77, y:33 },
+    { label:"서버실", x:86, y:72 }
   ];
+  var AUTO_SPOTS = [
+    {x:36,y:46},{x:27,y:64},{x:57,y:47},{x:52,y:64},{x:70,y:60},{x:33,y:40},
+    {x:60,y:72},{x:24,y:52},{x:74,y:70},{x:67,y:44},{x:44,y:76},{x:63,y:68}
+  ];
+  var THEMES = [
+    {av:"#FBE3A2", dot:"#E2A93B"},
+    {av:"#FBD4DE", dot:"#EF8FA6"},
+    {av:"#CFE7F0", dot:"#66AFC4"},
+    {av:"#D8EDD5", dot:"#7DBB74"},
+    {av:"#E3DBF4", dot:"#A992D3"},
+    {av:"#FADFCB", dot:"#DD9C6E"},
+    {av:"#D6EFE7", dot:"#5FB79E"},
+    {av:"#EDE4D3", dot:"#B99B62"}
+  ];
+  var EMOJI_PRESETS = ["🎬","🛒","🚄","📅","🧹","📝","💼","🤖","📞","🎨","📊","🔍","📦","✈️"];
+
+  var GHOST = { id:"__ghost", short:"지난", name:"지난 직원", role:"", msg:"", bubble:"", bubbleOn:false,
+    emoji:"👤", tofu:false, av:"#E6E2EE", dot:"#B9B2C6", working:false, pos:{x:50,y:50}, side:"c", logs:[] };
+
+  function clampPct(n, fb){
+    n = parseFloat(n);
+    return isFinite(n) ? Math.min(97, Math.max(3, n)) : fb;
+  }
+  function makeShort(name){
+    var parts = String(name||"").split(/\s+/).filter(function(s){ return !!s; });
+    var stop = ["매니저","비서","본부장","팀장","실장","담당","리서치","정리","지원"];
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i].replace(/[·.,]/g,"");
+      if(p && stop.indexOf(p) < 0) return p.replace(/[^가-힣A-Za-z0-9]/g,"").slice(0,4) || p.slice(0,4);
+    }
+    return String(name||"").replace(/[\s·.,]/g,"").slice(0,4) || "직원";
+  }
+  function normalizeStaff(s){
+    if(!s || typeof s !== "object") return null;
+    var name = String(s.name||"").trim();
+    if(!name) return null;
+    var pos = (s.pos && typeof s.pos === "object") ? s.pos : {x:50,y:50};
+    var logs = [];
+    if(Array.isArray(s.logs)){
+      logs = s.logs.slice(-14).map(function(l){
+        if(!Array.isArray(l)) return ["--:--","log","",""];
+        return [String(l[0]||"--:--"), String(l[1]||"log"), String(l[2]||""), String(l[3]||"")];
+      });
+    }
+    return {
+      id: String(s.id || "").trim() || ("s" + Math.random().toString(36).slice(2,8)),
+      short: String(s.short || makeShort(name)).slice(0,6) || "직원",
+      name: name.slice(0,20),
+      role: String(s.role || "비서 · 지원").slice(0,24),
+      msg: String(s.msg || "").slice(0,80),
+      bubble: String(s.bubble || "").slice(0,40),
+      bubbleOn: s.bubbleOn !== false,
+      emoji: String(s.emoji || "🙂").slice(0,4),
+      tofu: !!s.tofu,
+      av: String(s.av || THEMES[0].av).slice(0,9),
+      dot: String(s.dot || THEMES[0].dot).slice(0,9),
+      working: s.working !== false,
+      pos: { x: clampPct(pos.x, 50), y: clampPct(pos.y, 50) },
+      side: s.side === "r" ? "r" : "c",
+      logs: logs
+    };
+  }
+  function loadStaff(){
+    try{
+      var raw = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
+      if(raw && raw.v === 1 && Array.isArray(raw.staff) && raw.staff.length){
+        var list = raw.staff.map(normalizeStaff).filter(function(x){ return !!x; });
+        if(list.length) return list;
+      }
+    }catch(e){}
+    return null;
+  }
+  function saveStaff(){
+    try{
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, updatedAt: Date.now(), staff: EMPS }));
+    }catch(e){}
+  }
+  function autoSpot(){
+    var best = AUTO_SPOTS[0], bestD = -1;
+    for(var i=0;i<AUTO_SPOTS.length;i++){
+      var p = AUTO_SPOTS[i], d = 999;
+      for(var j=0;j<EMPS.length;j++){
+        var q = EMPS[j].pos || {x:50,y:50};
+        var dx = (p.x - q.x) * 1.32, dy = p.y - q.y;   /* 3:2 맵 비율 보정 */
+        d = Math.min(d, Math.sqrt(dx*dx + dy*dy));
+      }
+      if(d > bestD){ bestD = d; best = p; }
+    }
+    return { x: best.x, y: best.y };
+  }
+  function uniqueId(base){
+    var id = base, n = 2;
+    while(EMPS.some(function(e){ return e.id === id; })){ id = base + n; n++; }
+    return id;
+  }
+
+  var EMPS = loadStaff() || defaultEmps();
 
   var REPLIES = {
     tofu:["네 대표님, 확인하고 바로 보고드릴게요.","알겠습니다. 5개 파트에 전달했어요.","대표님 말씀대로 진행하겠습니다."],
@@ -657,6 +948,13 @@
     acc:["탈퇴할 사이트 이름을 알려주시면 바로 정리 시작할게요.","메일함을 연결해 주시면 가입 사이트 목록부터 추려볼게요.","네, 하나씩 정리해서 보고드리겠습니다."],
     memo:["메모 접수했어요. 잊지 않게 챙겨둘게요.","리서치 필요한 부분 정리해서 알려드릴게요.","기록해 두었습니다, 대표님."]
   };
+
+  /* 직접 추가한 직원의 기본 답변 */
+  var GENERIC_REPLIES = [
+    "네 대표님, 확인하고 바로 알려드릴게요.",
+    "맡겨 주세요. 처리하고 보고드릴게요.",
+    "알겠습니다. 지금 바로 착수할게요."
+  ];
 
   var KEYREPLY = {
     shop:[["쿠팡","쿠팡 미작성 리뷰 4건 바로 등록할까요? 포인트는 없지만 랭킹 점수는 올라가요."],["네이버","네이버페이 미작성 리뷰부터 다시 확인해 볼게요. 잔액은 2,594원이에요."]],
@@ -689,13 +987,219 @@
   var MAP_W = 1536, MAP_H = 1024;   /* 오피스 맵 원본 비율 (3:2) */
 
   function byId(id){ return document.getElementById(id); }
-  function emp(id){ for(var i=0;i<EMPS.length;i++){ if(EMPS[i].id===id) return EMPS[i]; } return EMPS[0]; }
+  function emp(id){ for(var i=0;i<EMPS.length;i++){ if(EMPS[i].id===id) return EMPS[i]; } return GHOST; }
   function nowTime(){
     var d = new Date();
     return ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
   }
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  /* =====================================================================
+     직원 관리 시트 (추가 · 수정 · 삭제 · 기본값 복원)
+     ===================================================================== */
+  var sheetMode = null;      /* null | "add" | "edit" */
+  var sheetId = null;
+  var sheetWork = true;
+  var sheetTheme = 3;
+  var confirmAction = null;
+
+  function buildPickers(){
+    var grid = byId("emojiGrid"), html = "";
+    for(var i=0;i<EMOJI_PRESETS.length;i++){
+      html += '<button class="ej" type="button" data-emoji="'+esc(EMOJI_PRESETS[i])+'" aria-label="'+esc(EMOJI_PRESETS[i])+'">'+esc(EMOJI_PRESETS[i])+'</button>';
+    }
+    grid.innerHTML = html;
+    var sw = byId("swatches"), html2 = "";
+    for(var j=0;j<THEMES.length;j++){
+      html2 += '<button class="sw" type="button" data-theme="'+j+'" style="--c:'+THEMES[j].av+'" aria-label="색상 '+(j+1)+'"></button>';
+    }
+    sw.innerHTML = html2;
+  }
+
+  function themeIndex(av){
+    for(var i=0;i<THEMES.length;i++){ if(THEMES[i].av.toLowerCase() === String(av||"").toLowerCase()) return i; }
+    return 3;
+  }
+
+  function buildSpotOptions(editing, e){
+    var sel = byId("fSpot"), html = "";
+    html += '<option value="'+(editing?"keep":"auto")+'">'+(editing?"현재 위치 유지":"자동 배치")+'</option>';
+    for(var i=0;i<SPOT_PRESETS.length;i++){
+      html += '<option value="p'+i+'">'+esc(SPOT_PRESETS[i].label)+'</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = editing ? "keep" : "auto";
+  }
+
+  function syncSheetPickers(){
+    var ejs = byId("emojiGrid").children;
+    var cur = byId("fEmoji").value.trim();
+    for(var i=0;i<ejs.length;i++){
+      ejs[i].classList.toggle("on", ejs[i].getAttribute("data-emoji") === cur);
+    }
+    var sws = byId("swatches").children;
+    for(var j=0;j<sws.length;j++){
+      sws[j].classList.toggle("on", parseInt(sws[j].getAttribute("data-theme"),10) === sheetTheme);
+    }
+    var segs = byId("workSeg").children;
+    for(var k=0;k<segs.length;k++){
+      segs[k].classList.toggle("on", (segs[k].getAttribute("data-work") === "1") === sheetWork);
+    }
+  }
+
+  function hideConfirm(){
+    confirmAction = null;
+    byId("sheetConfirm").classList.remove("open");
+    byId("confirmYes").hidden = false;
+  }
+  function showConfirm(text, action, yesLabel){
+    confirmAction = action || null;
+    byId("confirmText").textContent = text;
+    byId("confirmYes").textContent = yesLabel || "삭제";
+    byId("confirmYes").hidden = !action;
+    byId("sheetConfirm").classList.add("open");
+  }
+
+  function openSheet(id){
+    var editing = !!id, e = editing ? emp(id) : null;
+    if(editing && e === GHOST) return;
+    sheetMode = editing ? "edit" : "add";
+    sheetId = editing ? id : null;
+    byId("sheetTitle").textContent = editing ? "직원 수정" : "직원 추가";
+    byId("sheetSub").textContent = editing
+      ? "이름과 하는 일을 바꿔 저장하면 오피스에 바로 반영되고, 앱을 다시 열어도 그대로 남아요."
+      : "새 직원의 이름과 하는 일을 정해 주세요. 저장하면 오피스 맵에 바로 합류해요.";
+    byId("fName").value = editing ? e.name : "";
+    byId("fName").classList.remove("bad");
+    byId("fRole").value = editing ? e.role : "";
+    byId("fMsg").value = editing ? e.msg : "";
+    byId("fBubble").value = editing ? e.bubble : "";
+    byId("fBubbleOn").checked = editing ? !!e.bubbleOn : true;
+    byId("fEmoji").value = editing ? e.emoji : "🙂";
+    sheetTheme = editing ? themeIndex(e.av) : 3;
+    sheetWork = editing ? !!e.working : true;
+    buildSpotOptions(editing, e);
+    syncSheetPickers();
+    byId("staffDel").hidden = !editing;
+    hideConfirm();
+    var wrap = byId("staffSheet");
+    wrap.classList.add("open");
+    wrap.setAttribute("aria-hidden", "false");
+    var body = wrap.querySelector(".sheet-body");
+    if(body) body.scrollTop = 0;
+    window.setTimeout(function(){ if(byId("fName")) byId("fName").focus(); }, 60);
+  }
+
+  function closeSheet(keepFocus){
+    var wrap = byId("staffSheet");
+    wrap.classList.remove("open");
+    wrap.setAttribute("aria-hidden", "true");
+    hideConfirm();
+    sheetMode = null;
+    sheetId = null;
+    if(!keepFocus) window.setTimeout(function(){ byId("addStaff").focus(); }, 30);
+  }
+
+  function refreshAll(){
+    renderChips();
+    renderEmps();
+    renderPins();
+    syncHeader();
+    updateBar();
+    if(termOpen) renderTerm();
+    window.requestAnimationFrame(function(){ syncBarSpace(); layoutPins(); });
+  }
+
+  function submitSheet(ev){
+    if(ev) ev.preventDefault();
+    var name = byId("fName").value.trim();
+    if(!name){
+      byId("fName").classList.add("bad");
+      byId("fName").focus();
+      return;
+    }
+    byId("fName").classList.remove("bad");
+    var role = byId("fRole").value.trim() || "비서 · 지원";
+    var msg = byId("fMsg").value.trim();
+    var bubble = byId("fBubble").value.trim();
+    var emoji = (byId("fEmoji").value.trim() || "🙂").slice(0,4);
+    var theme = THEMES[sheetTheme] || THEMES[0];
+    var bubbleOn = byId("fBubbleOn").checked;
+    var spotVal = byId("fSpot").value;
+    var spot = null;
+    if(spotVal && spotVal.charAt(0) === "p"){
+      var sp = SPOT_PRESETS[parseInt(spotVal.slice(1), 10)];
+      if(sp) spot = { x: sp.x, y: sp.y };
+    }
+
+    if(sheetMode === "edit"){
+      var e = emp(sheetId);
+      if(e === GHOST){ closeSheet(true); return; }
+      e.name = name.slice(0,20);
+      e.short = makeShort(e.name);
+      e.role = role.slice(0,24);
+      e.msg = msg.slice(0,80);
+      e.bubble = bubble.slice(0,40);
+      e.bubbleOn = bubbleOn;
+      e.emoji = emoji;
+      e.tofu = false;
+      e.av = theme.av; e.dot = theme.dot;
+      e.working = sheetWork;
+      if(spot) e.pos = spot;
+    } else {
+      var id = uniqueId("s" + Date.now().toString(36));
+      var pos = spot || autoSpot();
+      var staff = normalizeStaff({
+        id: id, short: makeShort(name), name: name, role: role, msg: msg,
+        bubble: bubble, bubbleOn: bubbleOn, emoji: emoji, av: theme.av, dot: theme.dot,
+        working: sheetWork, pos: pos, side: "c",
+        logs: [["--:--","join","새로 합류 — 대표님 지시 대기", "ok"]]
+      });
+      if(!staff){ closeSheet(true); return; }
+      EMPS.push(staff);
+      selected = staff.id;
+    }
+    saveStaff();
+    var added = sheetMode === "add" ? name : null;
+    closeSheet(true);
+    refreshAll();
+    pushMsg({ system:true, text: added ? ("‘" + added + "’ 직원이 합류했어요. 오피스 맵에서 바로 볼 수 있어요.") : ("‘" + name + "’ 직원 정보를 수정했어요."), time: nowTime() });
+  }
+
+  function askDelete(){
+    if(!sheetId){ return; }
+    var e = emp(sheetId);
+    if(e === GHOST) return;
+    if(EMPS.length <= 1){
+      showConfirm("직원은 최소 1명은 있어야 해요. 다른 직원을 먼저 추가해 주세요.", null);
+      return;
+    }
+    showConfirm("‘" + e.name + "’ 직원을 삭제할까요? 지난 대화는 그대로 남아요.", function(){
+      var id = sheetId, nm = e.name;
+      for(var i=0;i<messages.length;i++){
+        if(messages[i].who === id && !messages[i].name) messages[i].name = nm;
+      }
+      EMPS = EMPS.filter(function(x){ return x.id !== id; });
+      if(selected === id) selected = EMPS[0].id;
+      saveStaff();
+      closeSheet(true);
+      refreshAll();
+      renderChat();
+      pushMsg({ system:true, text:"‘" + nm + "’ 직원을 정리했어요.", time: nowTime() });
+    }, "삭제");
+  }
+
+  function askReset(){
+    showConfirm("직원 목록을 처음 6명(기본값)으로 되돌릴까요? 직접 추가·수정한 내용은 사라져요.", function(){
+      EMPS = defaultEmps();
+      selected = EMPS[0].id;
+      saveStaff();
+      closeSheet(true);
+      refreshAll();
+      pushMsg({ system:true, text:"직원 목록을 기본값으로 복원했어요.", time: nowTime() });
+    }, "복원");
   }
 
   /* -------- 화면 구성 (side / stack) -------- */
@@ -713,21 +1217,44 @@
     var html = "";
     for(var i=0;i<EMPS.length;i++){
       var e = EMPS[i];
-      html += '<button class="emp'+(e.id===selected?" sel":"")+'" data-emp="'+e.id+'" aria-pressed="'+(e.id===selected)+'">' +
-        '<span class="ava" style="--c:'+e.av+'">' + (e.tofu ? '<span class="tofu">ㄷ</span>' : e.emoji) + '</span>' +
+      html += '<div class="emp'+(e.id===selected?" sel":"")+'" role="button" tabindex="0" data-emp="'+esc(e.id)+'" aria-pressed="'+(e.id===selected)+'">' +
+        '<span class="ava" style="--c:'+e.av+'">' + (e.tofu ? '<span class="tofu">ㄷ</span>' : esc(e.emoji)) + '</span>' +
         '<span class="emp-main">' +
           '<span class="emp-row">' +
             '<span class="emp-name">'+esc(e.name)+'</span>' +
             '<span class="badge '+(e.working?"work":"rest")+'">'+(e.working?"일하는 중":"쉬는 중")+'</span>' +
           '</span>' +
           '<span class="emp-role">'+esc(e.role)+'</span>' +
-          '<span class="emp-msg">'+esc(e.msg)+'</span>' +
+          '<span class="emp-msg">'+esc(e.msg || (e.working ? "대기 중" : "쉬는 중"))+'</span>' +
         '</span>' +
-      '</button>';
+        '<button class="emp-edit" type="button" data-edit="'+esc(e.id)+'" aria-label="'+esc(e.name)+' 수정" title="수정">✎</button>' +
+      '</div>';
     }
     list.innerHTML = html;
     list.scrollTop = st;
     window.requestAnimationFrame(layoutPins);
+  }
+
+  /* @이름 칩은 직원 목록이 바뀔 때마다 다시 그린다 */
+  function renderChips(){
+    var chips = byId("mentionRow");
+    if(!chips) return;
+    chips.innerHTML = "";
+    for(var i=0;i<EMPS.length;i++){
+      (function(e){
+        var b = document.createElement("button");
+        b.className = "mchip";
+        b.type = "button";
+        b.textContent = "@" + e.short;
+        b.addEventListener("click", function(){
+          var inp = byId("chatInput");
+          if(!inp.offsetParent) inp = byId("barInput");
+          inp.value = (inp.value + " @" + e.short + " ").replace(/^\s+/,"");
+          inp.focus();
+        });
+        chips.appendChild(b);
+      })(EMPS[i]);
+    }
   }
 
   /* -------- map pins -------- */
@@ -735,12 +1262,12 @@
     var html = "";
     for(var i=0;i<EMPS.length;i++){
       var e = EMPS[i];
-      var showBubble = (e.id===selected) || (e.working && e.bubbleOn);
-      var bubbleText = e.working ? e.bubble : "잠깐 쉬는 중…";
+      var showBubble = (!!e.bubble || e.id===selected) && ((e.id===selected) || (e.working && e.bubbleOn));
+      var bubbleText = e.working ? (e.bubble || "근무 중") : "잠깐 쉬는 중…";
       html += '<button class="pin'+((e.id===selected)?" sel":"")+((e.working)?"":" rest")+((showBubble)?" show":"")+'" ' +
-        'data-emp="'+e.id+'" aria-label="'+esc(e.name)+' — '+(e.working?"일하는 중":"쉬는 중")+'" ' +
+        'data-emp="'+esc(e.id)+'" aria-label="'+esc(e.name)+' — '+(e.working?"일하는 중":"쉬는 중")+'" title="선택 · 길게 눌러 수정" ' +
         'style="--c:'+e.av+';--dot:'+e.dot+'">' +
-        '<span class="p-ava">'+(e.tofu ? '<span class="tofu">ㄷ</span>' : e.emoji)+'</span>' +
+        '<span class="p-ava">'+(e.tofu ? '<span class="tofu">ㄷ</span>' : esc(e.emoji))+'</span>' +
         '<span class="p-dot"></span>' +
         '<span class="p-name">'+esc(e.name)+'</span>' +
         '<span class="p-short">'+esc(e.short)+'</span>' +
@@ -783,7 +1310,7 @@
       var cy = Math.min(Math.max(y, hh), Math.max(hh, H - hh));
       el.style.left = cx.toFixed(1) + "px";
       el.style.top  = cy.toFixed(1) + "px";
-      if(cy < 52) el.classList.add("bub-below");
+      if(cy < 96) el.classList.add("bub-below");
       else el.classList.remove("bub-below");
     }
   }
@@ -813,13 +1340,14 @@
       return '<div class="msg"><div class="msg-text" style="background:#F7F5FA;border-style:dashed;font-size:11px;color:#8B8499">'+esc(m.text)+'</div></div>';
     }
     var e = m.who === "me" ? null : emp(m.who);
+    var who = m.who === "me" ? "대표님" : (m.name || e.name);
     var text = esc(m.text).replace(/@([가-힣A-Za-z]+)/g, '<span class="mention">@$1</span>');
     return '<div class="msg'+(m.who==="me"?" me":"")+'">' +
       '<div class="msg-top">' +
         (m.who==="me"
           ? '<span class="msg-ava" style="--c:#E6DBF5">👑</span>'
-          : '<span class="msg-ava" style="--c:'+e.av+'">'+(e.tofu?'<span class="tofu">ㄷ</span>':e.emoji)+'</span>') +
-        '<span class="msg-name">'+(m.who==="me"?"대표님":esc(e.name))+'</span>' +
+          : '<span class="msg-ava" style="--c:'+e.av+'">'+(e.tofu?'<span class="tofu">ㄷ</span>':esc(e.emoji))+'</span>') +
+        '<span class="msg-name">'+esc(who)+'</span>' +
         '<span class="msg-time">'+esc(m.time)+'</span>' +
       '</div>' +
       '<div class="msg-text">'+text+'</div>' +
@@ -833,6 +1361,7 @@
     log.scrollTop = log.scrollHeight;
   }
   function pushMsg(m){
+    if(!m.system && m.who && m.who !== "me" && !m.name) m.name = emp(m.who).name;
     messages.push(m);
     var log = byId("chatLog");
     log.insertAdjacentHTML("beforeend", msgHTML(m));
@@ -840,7 +1369,7 @@
   }
 
   function pickReply(id){
-    var pool = REPLIES[id] || REPLIES.tofu;
+    var pool = REPLIES[id] || GENERIC_REPLIES;
     var i = replyIndex[id] || 0;
     replyIndex[id] = (i+1) % pool.length;
     return pool[i];
@@ -917,24 +1446,27 @@
   }
   function toggleEmp(id){
     var e = emp(id);
+    if(e === GHOST) return;
     e.working = !e.working;
+    saveStaff();
     renderEmps();
     renderPins();
     updateBar();
     syncHeader();
     if(termOpen) renderTerm();
-    pushMsg({who:"tofu", text:e.name + (e.working ? " 출근 처리했어요." : " 퇴근 처리했어요. 수고했어요!"), time:nowTime()});
+    pushMsg({ system:true, text:e.name + (e.working ? " 출근 처리했어요." : " 퇴근 처리했어요. 수고했어요!"), time:nowTime() });
   }
   function toggleAll(){
     var any = false;
     for(var i=0;i<EMPS.length;i++){ if(EMPS[i].working) any = true; }
     for(var j=0;j<EMPS.length;j++){ EMPS[j].working = !any; }
+    saveStaff();
     renderEmps();
     renderPins();
     updateBar();
     syncHeader();
     if(termOpen) renderTerm();
-    pushMsg({who:"tofu", text:any ? "전체 퇴근 완료 — 다들 수고했어요 👋" : "전체 출근 완료 — 5개 파트 다시 가동할게요.", time:nowTime()});
+    pushMsg({ system:true, text:any ? "전체 퇴근 완료 — 다들 수고했어요 👋" : "전체 출근 완료 — 파트를 다시 가동할게요.", time:nowTime() });
   }
 
   /* -------- tabs (세로 화면: 직원 / 전체 채팅) -------- */
@@ -955,14 +1487,82 @@
 
   /* -------- wiring -------- */
   function bind(){
+    /* 직원 카드: 누르면 선택, ✎를 누르면 수정, 길게 눌러도 수정 */
     byId("empList").addEventListener("click", function(ev){
+      var ed = ev.target.closest("[data-edit]");
+      if(ed){ ev.stopPropagation(); openSheet(ed.getAttribute("data-edit")); return; }
       var b = ev.target.closest("[data-emp]");
       if(b) select(b.getAttribute("data-emp"));
+    });
+    byId("empList").addEventListener("keydown", function(ev){
+      if(ev.key !== "Enter" && ev.key !== " ") return;
+      if(ev.target.closest("[data-edit]")) return;
+      var b = ev.target.closest("[data-emp]");
+      if(!b) return;
+      ev.preventDefault();
+      select(b.getAttribute("data-emp"));
+    });
+
+    /* 오피스 맵 배지: 누르면 선택, 길게 누르면(0.5초) 수정 */
+    var pressTimer = 0, pressId = null, suppressClick = false;
+    byId("pins").addEventListener("pointerdown", function(ev){
+      var b = ev.target.closest("[data-emp]");
+      if(!b) return;
+      pressId = b.getAttribute("data-emp");
+      window.clearTimeout(pressTimer);
+      pressTimer = window.setTimeout(function(){ suppressClick = true; openSheet(pressId); }, 520);
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+      byId("pins").addEventListener(t, function(){ window.clearTimeout(pressTimer); });
     });
     byId("pins").addEventListener("click", function(ev){
       var b = ev.target.closest("[data-emp]");
-      if(b) select(b.getAttribute("data-emp"));
+      if(!b) return;
+      if(suppressClick){ suppressClick = false; return; }
+      select(b.getAttribute("data-emp"));
     });
+    byId("pins").addEventListener("contextmenu", function(ev){
+      var b = ev.target.closest("[data-emp]");
+      if(!b) return;
+      ev.preventDefault();
+      openSheet(b.getAttribute("data-emp"));
+    });
+
+    /* 직원 관리 시트 */
+    byId("addStaff").addEventListener("click", function(){ openSheet(null); });
+    byId("staffForm").addEventListener("submit", submitSheet);
+    var closers = document.querySelectorAll("#staffSheet [data-close]");
+    for(var c=0;c<closers.length;c++){
+      closers[c].addEventListener("click", function(){ closeSheet(); });
+    }
+    byId("emojiGrid").addEventListener("click", function(ev){
+      var b = ev.target.closest("[data-emoji]");
+      if(!b) return;
+      byId("fEmoji").value = b.getAttribute("data-emoji");
+      syncSheetPickers();
+    });
+    byId("fEmoji").addEventListener("input", syncSheetPickers);
+    byId("swatches").addEventListener("click", function(ev){
+      var b = ev.target.closest("[data-theme]");
+      if(!b) return;
+      sheetTheme = parseInt(b.getAttribute("data-theme"), 10) || 0;
+      syncSheetPickers();
+    });
+    byId("workSeg").addEventListener("click", function(ev){
+      var b = ev.target.closest("[data-work]");
+      if(!b) return;
+      sheetWork = b.getAttribute("data-work") === "1";
+      syncSheetPickers();
+    });
+    byId("staffDel").addEventListener("click", askDelete);
+    byId("staffReset").addEventListener("click", askReset);
+    byId("confirmNo").addEventListener("click", hideConfirm);
+    byId("confirmYes").addEventListener("click", function(){
+      var fn = confirmAction;
+      hideConfirm();
+      if(fn) fn();
+    });
+
     byId("allBtn").addEventListener("click", toggleAll);
     byId("barLeave").addEventListener("click", function(){ toggleEmp(selected); });
     byId("screenToggle").addEventListener("click", function(){ setTerm(!termOpen); });
@@ -984,25 +1584,12 @@
       })(tabBtns[t]);
     }
 
-    var chips = document.getElementById("mentionRow");
-    for(var i=0;i<EMPS.length;i++){
-      (function(e){
-        var b = document.createElement("button");
-        b.className = "mchip";
-        b.type = "button";
-        b.textContent = "@" + e.short;
-        b.addEventListener("click", function(){
-          var inp = byId("chatInput");
-          if(!inp.offsetParent) inp = byId("barInput");
-          inp.value = (inp.value + " @" + e.short + " ").replace(/^\s+/,"");
-          inp.focus();
-        });
-        chips.appendChild(b);
-      })(EMPS[i]);
-    }
+    renderChips();
 
     document.addEventListener("keydown", function(ev){
-      if(ev.key === "Escape" && termOpen) setTerm(false);
+      if(ev.key !== "Escape") return;
+      if(byId("staffSheet").classList.contains("open")){ closeSheet(); return; }
+      if(termOpen) setTerm(false);
     });
 
     /* 화면 크기/회전/분할 변경 → 구성 + 배지 좌표 재계산 */
@@ -1023,11 +1610,14 @@
     if(im && !im.complete){ im.addEventListener("load", schedule); }
   }
 
+  if(!EMPS.some(function(x){ return x.id === selected; })) selected = EMPS[0] ? EMPS[0].id : "tofu";
+  buildPickers();
   renderEmps();
   renderPins();
   syncHeader();
   updateBar();
   renderChat();
+  renderChips();
   bind();
   applyView();
   syncBarSpace();
