@@ -164,48 +164,93 @@
 
   .pins{position:absolute;inset:0}
   .pin{
-    position:absolute;left:0;top:0;transform:translate(-50%,-50%);
-    display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;
-    background:rgba(255,255,255,.97);border:1px solid rgba(60,45,80,.08);
-    border-radius:999px;box-shadow:0 6px 16px rgba(50,40,70,.16);
-    font:inherit;font-size:11px;font-weight:800;letter-spacing:-.3px;color:#3A3346;
-    cursor:pointer;white-space:nowrap;z-index:2;
-    transition:background .18s,color .18s,box-shadow .18s,opacity .2s;
+    position:absolute;left:0;top:0;transform:translate(-50%,-100%);
+    display:flex;flex-direction:column;align-items:center;
+    padding:0;border:0;background:none;font:inherit;cursor:pointer;z-index:2;
+    -webkit-tap-highlight-color:transparent;
   }
-  .pin .p-ava{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;background:var(--c);flex:none}
-  .pin .p-ava .tofu{font-size:11px;font-weight:900;color:#8A6520;line-height:1}
-  .pin .p-dot{width:5px;height:5px;border-radius:50%;background:var(--dot);flex:none}
-  .pin:hover{box-shadow:0 8px 20px rgba(50,40,70,.24)}
-  .pin.sel{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:0 12px 26px rgba(43,39,51,.34);z-index:5}
-  .pin.rest{opacity:.6}
-  .pin.rest .p-dot{background:#C3BCCB}
-  .pin.rest .p-ava{filter:grayscale(.55)}
-  .pin.rest.sel{opacity:1}
+  .pin.sel{z-index:8}
+  .pin.anim{transition:left .95s cubic-bezier(.22,1,.36,1),top .95s cubic-bezier(.22,1,.36,1);z-index:6}
 
+  /* 캐릭터 몸통 */
+  .pin .ch{position:relative;display:block;width:var(--chw,42px);transform-origin:50% 96%;
+    filter:drop-shadow(0 3px 3px rgba(50,40,70,.16))}
+  .pin .ch svg{display:block;width:100%;height:auto;overflow:visible}
+  .pin .ch .ch-badge{
+    position:absolute;right:-5px;top:50%;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:1px solid rgba(60,45,80,.12);display:grid;place-items:center;
+    font-size:8.5px;line-height:1;box-shadow:0 2px 5px rgba(50,40,70,.16);
+  }
+  /* 일하는 중 — 타자 치는 표시 */
+  .pin .ind{position:absolute;display:none;pointer-events:none}
+  .pin .ind-work{right:-9px;bottom:28%;gap:2px;align-items:flex-end}
+  .pin.mode-work .ind-work{display:flex}
+  .pin .ind-work i{width:3px;height:3px;border-radius:50%;background:var(--dot);animation:type-dot .9s ease-in-out infinite}
+  .pin .ind-work i:nth-child(2){animation-delay:.15s}
+  .pin .ind-work i:nth-child(3){animation-delay:.3s}
+  @keyframes type-dot{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-2.5px);opacity:1}}
+  /* 쉬는 중 — 커피 한 잔 */
+  .pin.mode-rest .ind-rest{display:block;right:-10px;top:2%;font-size:9px;animation:rest-float 2.7s ease-in-out infinite}
+  @keyframes rest-float{0%,100%{transform:translateY(0) rotate(-7deg);opacity:.75}50%{transform:translateY(-3px) rotate(7deg);opacity:1}}
+
+  /* ---------- 캐릭터 모션 ---------- */
+  @keyframes walk-bob{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    25%{transform:translateY(-4px) rotate(2.5deg)}
+    50%{transform:translateY(-.6px) rotate(-3deg)}
+    75%{transform:translateY(-4px) rotate(2.5deg)}
+  }
+  @keyframes work-bob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.7px) scaleY(1.022)}}
+  @keyframes rest-sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+  @keyframes meet-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+  .pin.is-moving .ch{animation:walk-bob .44s ease-in-out infinite}
+  .pin.mode-work .ch{animation:work-bob .6s ease-in-out infinite}
+  .pin.mode-rest .ch{animation:rest-sway 3.4s ease-in-out infinite}
+  .pin.mode-meet .ch{animation:meet-nod 1.25s ease-in-out infinite}
+
+  /* ---------- 이름표 ---------- */
+  .pin .tag{
+    margin-top:1px;display:inline-flex;align-items:center;gap:3px;max-width:118px;
+    padding:1px 6px 1px 5px;border-radius:999px;background:rgba(255,255,255,.95);
+    border:1px solid rgba(60,45,80,.09);box-shadow:0 3px 9px rgba(50,40,70,.15);
+    font-size:9.5px;font-weight:800;letter-spacing:-.3px;color:#3A3346;
+    white-space:nowrap;overflow:hidden;line-height:1.45;
+  }
+  .pin .tag i{width:4px;height:4px;border-radius:50%;background:var(--dot);flex:none}
+  .pin .tag .t-full,.pin .tag .t-short{overflow:hidden;text-overflow:ellipsis}
+  .pin .tag .t-short{display:none}
+  .pin.compact .tag .t-full{display:none}
+  .pin.compact .tag .t-short{display:inline}
+  .pin.mode-rest .tag{background:rgba(255,255,255,.9)}
+  .pin.mode-rest .tag i{background:#C3BCCB}
+  .pin.sel .tag{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .pin.sel .tag i{background:#fff;opacity:.8}
+
+  /* ---------- 말풍선 ---------- */
   .bubble{
-    position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) translateY(3px);
+    position:absolute;left:50%;bottom:calc(100% + 7px);
+    transform:translateX(calc(-50% + var(--bsx,0px))) translateY(4px);
     background:#fff;border:1px solid #EFEBF6;border-radius:12px;padding:5px 9px;
-    font-size:10.5px;font-weight:700;letter-spacing:-.3px;color:#4C4560;
-    box-shadow:0 8px 18px rgba(50,40,70,.13);white-space:nowrap;
+    font-size:10.5px;font-weight:700;letter-spacing:-.3px;color:#4C4560;line-height:1.35;
+    box-shadow:0 8px 18px rgba(50,40,70,.14);text-align:center;
+    width:max-content;max-width:min(190px,60vw);white-space:normal;
     opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
   }
   .bubble::after{
-    content:"";position:absolute;left:50%;top:100%;width:7px;height:7px;background:#fff;
+    content:"";position:absolute;left:calc(50% - var(--bsx,0px));top:100%;width:7px;height:7px;background:#fff;
     border-right:1px solid #EFEBF6;border-bottom:1px solid #EFEBF6;
     transform:translate(-50%,-4px) rotate(45deg);
   }
-  .pin.show .bubble{opacity:1;transform:translateX(-50%) translateY(0)}
-  .pin.bub-below .bubble{bottom:auto;top:calc(100% + 9px);transform:translateX(-50%) translateY(-3px)}
+  .pin.show .bubble{opacity:1;transform:translateX(calc(-50% + var(--bsx,0px))) translateY(0)}
+  .pin.bub-below .bubble{bottom:auto;top:calc(100% + 7px);transform:translateX(calc(-50% + var(--bsx,0px))) translateY(-4px)}
   .pin.bub-below .bubble::after{top:auto;bottom:100%;border:0;border-left:1px solid #EFEBF6;border-top:1px solid #EFEBF6;transform:translate(-50%,4px) rotate(45deg)}
-  .pin.show.bub-below .bubble{transform:translateX(-50%) translateY(0)}
-  .pin.sel .bubble{background:#fff}
-  .pin .p-name{display:inline}
-  .pin .p-short{display:none}
-  .bubble-r{left:auto;right:-4px;transform:translateY(3px)}
-  .bubble-r::after{left:auto;right:16px;transform:translate(0,-4px) rotate(45deg)}
-  .pin.show .bubble-r{transform:translateY(0)}
-  .pin.bub-below .bubble-r{transform:translateY(-3px)}
-  .pin.show.bub-below .bubble-r{transform:translateY(0)}
+  .pin.show.bub-below .bubble{transform:translateX(calc(-50% + var(--bsx,0px))) translateY(0)}
+  .pin.sel .bubble{border-color:#E4DBF2}
+  .pin.talk .bubble{background:#FFFDF6;border-color:#F2E4BE;color:#5C4A22;font-weight:800}
+  @media (prefers-reduced-motion:reduce){
+    .pin.anim{transition:none}
+    .pin .ch,.pin .ind-work i,.pin .ind-rest{animation:none!important}
+  }
 
   /* ---------- terminal ---------- */
   .term{
@@ -349,9 +394,12 @@
   }
   html[data-view="stack"] .term-body{max-height:min(34dvh,240px);line-height:1.85}
   html[data-view="stack"] .map-head{left:12px;top:12px;right:12px}
-  /* 세로 화면에서는 말풍선은 선택한 배지만 (작은 맵이 시끄러워지지 않게) */
+  /* 세로 화면에서는 말풍선은 선택한 배지와 회의 중 발언만 (작은 맵이 시끄러워지지 않게) */
   html[data-view="stack"] .pin .bubble{opacity:0}
-  html[data-view="stack"] .pin.sel .bubble{opacity:1}
+  html[data-view="stack"] .pin.sel .bubble,
+  html[data-view="stack"] .pin.talk .bubble{opacity:1}
+  html[data-view="stack"] .pin .bubble{max-width:min(132px,40vw)}
+  html[data-view="stack"] .pin.talk .bubble{max-width:min(124px,38vw);font-size:9px;padding:4px 7px}
 
   /* stack 안에서 직원/전체 채팅 전환 */
   html[data-view="stack"] .shell[data-tab="chat"] .side-top,
@@ -369,8 +417,7 @@
     .map-title span{font-size:9px}
     .map-live{padding:7px 11px;font-size:9.5px}
 
-    .pin{font-size:10.5px;padding:3px 9px 3px 4px;gap:5px}
-    .pin .p-ava{width:18px;height:18px;font-size:10px}
+    .pin .tag{font-size:9px;max-width:104px}
 
     .tabs{padding:11px 16px 8px;gap:6px}
     .tab{font-size:12.5px;padding:10px 8px}
@@ -413,14 +460,10 @@
     .map-live{padding:5px 9px;font-size:8.5px;gap:5px}
     .map-live i{width:5px;height:5px}
 
-    .pin{font-size:9.5px;padding:2px 8px 2px 3px;gap:4px;box-shadow:0 4px 10px rgba(50,40,70,.18)}
-    .pin .p-ava{width:16px;height:16px;font-size:9px}
-    .pin .p-ava .tofu{font-size:9px}
-    .pin .p-dot{width:4px;height:4px}
-    .pin .p-name{display:none}
-    .pin .p-short{display:inline}
-    .pin.sel .p-name{display:inline}
-    .pin.sel .p-short{display:none}
+    .pin .tag{font-size:8.5px;max-width:88px;padding:0 5px}
+    .pin .tag i{width:3px;height:3px}
+    .pin .ch .ch-badge{width:11px;height:11px;font-size:7px}
+    .pin.mode-rest .ind-rest{font-size:8px}
     .bubble{font-size:9px;padding:4px 8px}
 
     .side-title{font-size:11px}
@@ -457,8 +500,7 @@
   }
 
   @media (max-width:400px){
-    .pin{font-size:9px;padding:2px 7px 2px 3px}
-    .pin .p-ava{width:15px;height:15px;font-size:8.5px}
+    .pin .tag{font-size:8px;max-width:76px;padding:0 4px}
     .bubble{font-size:8.5px}
     .screen-lbl{display:none}
     .emp-msg{font-size:9px}
@@ -591,12 +633,12 @@
   <aside class="sidebar">
     <div class="panel-head">
       <div class="tabs" role="tablist" aria-label="오피스 패널">
-        <button class="tab on" type="button" role="tab" data-tab="emp" aria-selected="true">직원 <span class="n" id="tabEmpN">5/6</span></button>
+        <button class="tab on" type="button" role="tab" data-tab="emp" aria-selected="true">직원 <span class="n" id="tabEmpN">5/5</span></button>
         <button class="tab" type="button" role="tab" data-tab="chat" aria-selected="false">전체 채팅</button>
       </div>
 
       <div class="side-top">
-        <div class="side-title">직원 출근 <b><span id="workCount">5</span><span class="cnt">/<span id="allCount">6</span></span></b></div>
+        <div class="side-title">직원 출근 <b><span id="workCount">5</span><span class="cnt">/<span id="allCount">5</span></span></b></div>
         <div class="side-acts">
           <button class="btn-add" id="addStaff" type="button" aria-label="직원 추가" title="직원 추가">+</button>
           <button class="btn-mini" id="allBtn">전체 퇴근</button>
@@ -607,7 +649,7 @@
     <div class="emp-list" id="empList"></div>
 
     <section class="chat">
-      <div class="chat-head"><b>전체 채팅</b><span id="chatMeta">직원 6명 참여</span></div>
+      <div class="chat-head"><b>전체 채팅</b><span id="chatMeta">직원 5명 참여</span></div>
       <div class="chat-log" id="chatLog"></div>
       <div class="chat-foot">
         <div class="mention-row" id="mentionRow"></div>
@@ -742,7 +784,7 @@
       av:"#FBE3A2", dot:"#E2A93B", working:true,
       msg:"5개 파트 정상 가동 · 대표님 보고 대기 중",
       bubble:"좋은 아침~", bubbleOn:true,
-      pos:{x:51, y:40}, side:"c",
+      pos:{x:54.2, y:80.8}, side:"c",
       logs:[
         ["08:55","boot","5개 파트 연결 완료 — 두부 본부 기동", "ok"],
         ["09:00","brief","울산 남구 아침 브리핑 전송 완료", ""],
@@ -757,7 +799,7 @@
       av:"#FBD4DE", dot:"#EF8FA6", working:true,
       msg:"네이버페이 후기 2건 완료 · +100원 (잔액 2,594원)",
       bubble:"포인트 적립 끝!", bubbleOn:true,
-      pos:{x:31, y:58}, side:"c",
+      pos:{x:33.8, y:71.4}, side:"c",
       logs:[
         ["09:05","scan","pay.naver.com 미작성 리뷰 조회", ""],
         ["09:11","write","후기 2건 작성 — 별점 5점 · 텍스트", "ok"],
@@ -773,7 +815,7 @@
       av:"#CFE7F0", dot:"#66AFC4", working:true,
       msg:"코레일 계정 저장 완료 · 열차 시간 조회 대기",
       bubble:"열차 시간 볼까요?", bubbleOn:false,
-      pos:{x:65, y:54}, side:"c",
+      pos:{x:44.8, y:70.4}, side:"c",
       logs:[
         ["09:28","vault","korail.com 계정 정보 저장 완료", "ok"],
         ["09:30","login","자동 로그인 시도 → 보안 차단 (-8002)", "warn"],
@@ -787,7 +829,7 @@
       av:"#D8EDD5", dot:"#7DBB74", working:true,
       msg:"울산 남구 06:30 브리핑 전송 완료",
       bubble:"울산 맑음 12°", bubbleOn:true,
-      pos:{x:45, y:70}, side:"c",
+      pos:{x:51.8, y:71.6}, side:"c",
       logs:[
         ["06:30","cron","아침 브리핑 예약 실행 (매일 06:30)", "ok"],
         ["06:31","weather","울산 남구 맑음 12° · 미세먼지 보통", ""],
@@ -798,24 +840,11 @@
       ]
     },
     {
-      id:"acc", short:"계정", name:"계정 정리", role:"계정 · 정리", emoji:"🧹",
-      av:"#E3DBF4", dot:"#A992D3", working:false,
-      msg:"탈퇴 사이트 목록 대기 — 메일 연결 또는 사이트명 필요",
-      bubble:"사이트 이름만 주세요", bubbleOn:false,
-      pos:{x:87, y:65}, side:"r",
-      logs:[
-        ["11/25","task","안 쓰는 사이트 탈퇴 요청 접수", ""],
-        ["11/25","try","eprivacy.go.kr 접속 → 응답 없음 (타임아웃)", "warn"],
-        ["11/25","plan","메일함 가입 안내 메일로 후보 추리 제안", ""],
-        ["11/28","idle","메일 연결 또는 사이트명 입력 대기", "now"]
-      ]
-    },
-    {
       id:"memo", short:"메모", name:"메모 리서치", role:"메모 · 자료조사", emoji:"📝",
       av:"#FADFCB", dot:"#DD9C6E", working:true,
       msg:"메모 보관함 정상 · 정책 변경 모니터링 중",
       bubble:"메모 정리해 뒀어요", bubbleOn:false,
-      pos:{x:14, y:47}, side:"c",
+      pos:{x:69.0, y:70.8}, side:"c",
       logs:[
         ["09:50","note","대표님 메모 보관함 동기화", "ok"],
         ["10:10","watch","코레일 · 네이버페이 정책 변경 모니터링", ""],
@@ -829,22 +858,33 @@
   /* =====================================================================
      직원 데이터 — localStorage 저장 · 복원
      ===================================================================== */
-  var STORE_KEY = "daelim_office_staff_v1";
+  var STORE_KEY = "daelim_office_staff_v2";
+  var STORE_KEY_OLD = "daelim_office_staff_v1";
 
-  /* 자리 프리셋 (오피스 맵 원본 1536×1024 기준 %) */
+  /* 기본 직원의 데스크 자리 (오피스 맵 원본 1536×1024 기준 %) */
+  var DEFAULT_DESK = {
+    tofu:{x:54.2, y:80.8}, shop:{x:33.8, y:71.4}, trip:{x:44.8, y:70.4},
+    plan:{x:51.8, y:71.6}, memo:{x:69.0, y:70.8}
+  };
+
+  /* 자리 프리셋 — 일하는 동안 앉는 데스크 (탕비실·회의실은 상태에 따라 자동 이동) */
   var SPOT_PRESETS = [
-    { label:"데스크 · 왼쪽", x:26, y:60 },
-    { label:"데스크 · 가운데", x:44, y:58 },
-    { label:"데스크 · 오른쪽", x:62, y:62 },
-    { label:"데스크 · 앞줄", x:38, y:74 },
-    { label:"라운지", x:17, y:54 },
-    { label:"탕비실", x:47, y:30 },
-    { label:"회의실", x:77, y:33 },
-    { label:"서버실", x:86, y:72 }
+    { label:"데스크 · 왼쪽 창가",      x:33.8, y:71.4 },
+    { label:"데스크 · 가운데 왼쪽",    x:44.8, y:70.4 },
+    { label:"데스크 · 가운데",        x:51.8, y:71.6 },
+    { label:"데스크 · 오른쪽 창가",    x:69.0, y:70.8 },
+    { label:"데스크 · 앞줄",          x:54.2, y:80.8 }
   ];
-  var AUTO_SPOTS = [
-    {x:36,y:46},{x:27,y:64},{x:57,y:47},{x:52,y:64},{x:70,y:60},{x:33,y:40},
-    {x:60,y:72},{x:24,y:52},{x:74,y:70},{x:67,y:44},{x:44,y:76},{x:63,y:68}
+
+  /* 탕비실(쉬는 중) · 회의실(지시 받으면) 자리 — 맵 위 실제 가구 위치 기준 % */
+  var PANTRY_SEATS = [
+    {x:34.8, y:35.2}, {x:39.6, y:38.6}, {x:43.6, y:41.4},
+    {x:47.4, y:38.8}, {x:51.4, y:40.6}, {x:37.0, y:42.2}
+  ];
+  var MEET_SEATS = [
+    {x:65.4, y:37.8},                                            /* 상석 — 비서 두부 */
+    {x:68.6, y:42.4}, {x:73.2, y:43.4}, {x:77.6, y:44.4}, {x:82.2, y:45.4},
+    {x:70.9, y:42.9}, {x:75.4, y:43.9}                           /* 가운데 (직원이 더 많을 때) */
   ];
   var THEMES = [
     {av:"#FBE3A2", dot:"#E2A93B"},
@@ -907,25 +947,43 @@
   function loadStaff(){
     try{
       var raw = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
-      if(raw && raw.v === 1 && Array.isArray(raw.staff) && raw.staff.length){
+      if(raw && raw.v === 2 && Array.isArray(raw.staff) && raw.staff.length){
         var list = raw.staff.map(normalizeStaff).filter(function(x){ return !!x; });
         if(list.length) return list;
+      }
+    }catch(e){}
+    /* v1 → v2 이전: '계정 정리'는 빼고, 기본 직원은 새 데스크 자리로 옮긴다 */
+    try{
+      var old = JSON.parse(window.localStorage.getItem(STORE_KEY_OLD) || "null");
+      if(old && Array.isArray(old.staff) && old.staff.length){
+        var kept = [];
+        for(var i=0;i<old.staff.length;i++){
+          var s = old.staff[i];
+          if(!s) continue;
+          if(s.id === "acc" || String(s.name||"").indexOf("계정 정리") >= 0) continue;
+          var d = DEFAULT_DESK[s.id];
+          if(d) s.pos = { x:d.x, y:d.y };
+          var n = normalizeStaff(s);
+          if(n) kept.push(n);
+        }
+        if(kept.length) return kept;
       }
     }catch(e){}
     return null;
   }
   function saveStaff(){
     try{
-      window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, updatedAt: Date.now(), staff: EMPS }));
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ v:2, updatedAt: Date.now(), staff: EMPS }));
     }catch(e){}
   }
+  /* 새 직원은 비어 있는 데스크에 앉힌다 (데스크 자리 중 가장 먼 곳) */
   function autoSpot(){
-    var best = AUTO_SPOTS[0], bestD = -1;
-    for(var i=0;i<AUTO_SPOTS.length;i++){
-      var p = AUTO_SPOTS[i], d = 999;
+    var best = SPOT_PRESETS[0], bestD = -1;
+    for(var i=0;i<SPOT_PRESETS.length;i++){
+      var p = SPOT_PRESETS[i], d = 999;
       for(var j=0;j<EMPS.length;j++){
         var q = EMPS[j].pos || {x:50,y:50};
-        var dx = (p.x - q.x) * 1.32, dy = p.y - q.y;   /* 3:2 맵 비율 보정 */
+        var dx = (p.x - q.x) * 1.5, dy = p.y - q.y;   /* 3:2 맵 비율 보정 */
         d = Math.min(d, Math.sqrt(dx*dx + dy*dy));
       }
       if(d > bestD){ bestD = d; best = p; }
@@ -945,7 +1003,6 @@
     shop:["네! 네이버페이 미작성 리뷰부터 다시 확인해 볼게요.","쿠팡 리뷰 4건은 포인트가 없어서 보류 중이에요. 등록할까요?","적립 내역 정리해서 보고드릴게요."],
     trip:["출발지와 도착지, 날짜만 알려주시면 바로 조회할게요.","코레일 자동 로그인은 잠금 위험이 있어서 조회로 도와드리고 있어요.","예매가 필요하시면 대표님이 직접 로그인해 주세요. 이어서 도울게요."],
     plan:["울산 남구 기준으로 확인했어요. 내일 06:30 브리핑도 보내드릴게요.","2026 국가건강검진(짝수해) 안내 기간 확인해서 알려드릴게요.","연말정산 미리보기는 12월 초에 시작하는 걸 추천드려요."],
-    acc:["탈퇴할 사이트 이름을 알려주시면 바로 정리 시작할게요.","메일함을 연결해 주시면 가입 사이트 목록부터 추려볼게요.","네, 하나씩 정리해서 보고드리겠습니다."],
     memo:["메모 접수했어요. 잊지 않게 챙겨둘게요.","리서치 필요한 부분 정리해서 알려드릴게요.","기록해 두었습니다, 대표님."]
   };
 
@@ -960,7 +1017,6 @@
     shop:[["쿠팡","쿠팡 미작성 리뷰 4건 바로 등록할까요? 포인트는 없지만 랭킹 점수는 올라가요."],["네이버","네이버페이 미작성 리뷰부터 다시 확인해 볼게요. 잔액은 2,594원이에요."]],
     trip:[["코레일","코레일은 자동 로그인 잠금 위험이 있어서 시간표 조회로 도와드리고 있어요."],["열차","출발지와 날짜만 알려주시면 바로 시간표 조회할게요."],["기차","출발지와 날짜만 알려주시면 바로 시간표 조회할게요."]],
     plan:[["브리핑","아침 브리핑은 매일 06:30에 보내드리고 있어요. 몇 시로 바꿀까요?"],["시간","브리핑 시간은 06:30이에요. 원하시는 시간으로 맞춰둘게요."],["날씨","울산 남구 지금 맑음 12도예요. 내일 06:30 브리핑에도 담아둘게요."],["비","비 소식 있으면 브리핑에 먼저 알려드릴게요."],["건강검진","2026년은 짝수해라 국가건강검진 대상이에요. 예약 시기 확인해서 알려드릴게요."],["연말정산","연말정산 미리보기는 12월 초에 시작하는 걸 추천드려요."]],
-    acc:[["탈퇴","탈퇴할 사이트 이름만 알려주시면 바로 정리 시작할게요."],["메일","메일함을 연결해 주시면 가입 사이트부터 추려볼게요."]],
     memo:[["메모","메모 접수했어요. 잊지 않게 챙겨둘게요."]]
   };
   function keywordReply(id, text){
@@ -975,9 +1031,8 @@
     {who:"tofu", text:"좋은 아침입니다, 대표님. 오늘 5개 파트 모두 정상 가동 중이에요.", time:"08:58"},
     {who:"plan", text:"울산 남구 아침 브리핑 전송 완료 — 맑음 12°, 미세먼지 보통이에요.", time:"09:00"},
     {who:"shop", text:"네이버페이 구매 후기 2건 작성 끝! +100원 적립돼서 잔액은 2,594원이에요.", time:"09:12"},
-    {who:"acc", text:"쿠팡 미작성 리뷰 4건 확인했어요. 포인트는 없고 랭킹 점수만 올라서 일단 패스했습니다.", time:"09:20"},
+    {who:"shop", text:"쿠팡 미작성 리뷰 4건도 확인했어요. 포인트는 없고 랭킹 점수만 올라서 일단 패스했습니다.", time:"09:20"},
     {who:"trip", text:"코레일 계정은 볼트에 저장해 뒀어요. 자동 로그인은 보안 차단(-8002)이라 열차 시간·좌석 조회 위주로 도와드릴게요.", time:"09:34"},
-    {who:"acc", text:"안 쓰는 사이트 탈퇴는 메일을 연결하시거나 사이트 이름만 주시면 바로 진행할게요.", time:"09:41"},
     {who:"memo", text:"오늘 결정할 일: 연말정산 미리보기 착수 시점, 2026 국가건강검진 예약 시기.", time:"10:02"}
   ];
 
@@ -1102,14 +1157,14 @@
     if(!keepFocus) window.setTimeout(function(){ byId("addStaff").focus(); }, 30);
   }
 
-  function refreshAll(){
+  function refreshAll(anim){
     renderChips();
     renderEmps();
-    renderPins();
+    syncPins();
     syncHeader();
     updateBar();
     if(termOpen) renderTerm();
-    window.requestAnimationFrame(function(){ syncBarSpace(); layoutPins(); });
+    window.requestAnimationFrame(function(){ syncBarSpace(); layoutPins(!!anim); });
   }
 
   function submitSheet(ev){
@@ -1164,7 +1219,7 @@
     saveStaff();
     var added = sheetMode === "add" ? name : null;
     closeSheet(true);
-    refreshAll();
+    refreshAll(true);
     pushMsg({ system:true, text: added ? ("‘" + added + "’ 직원이 합류했어요. 오피스 맵에서 바로 볼 수 있어요.") : ("‘" + name + "’ 직원 정보를 수정했어요."), time: nowTime() });
   }
 
@@ -1185,19 +1240,19 @@
       if(selected === id) selected = EMPS[0].id;
       saveStaff();
       closeSheet(true);
-      refreshAll();
+      refreshAll(true);
       renderChat();
       pushMsg({ system:true, text:"‘" + nm + "’ 직원을 정리했어요.", time: nowTime() });
     }, "삭제");
   }
 
   function askReset(){
-    showConfirm("직원 목록을 처음 6명(기본값)으로 되돌릴까요? 직접 추가·수정한 내용은 사라져요.", function(){
+    showConfirm("직원 목록을 처음 5명(기본값)으로 되돌릴까요? 직접 추가·수정한 내용은 사라져요.", function(){
       EMPS = defaultEmps();
       selected = EMPS[0].id;
       saveStaff();
       closeSheet(true);
-      refreshAll();
+      refreshAll(true);
       pushMsg({ system:true, text:"직원 목록을 기본값으로 복원했어요.", time: nowTime() });
     }, "복원");
   }
@@ -1232,7 +1287,6 @@
     }
     list.innerHTML = html;
     list.scrollTop = st;
-    window.requestAnimationFrame(layoutPins);
   }
 
   /* @이름 칩은 직원 목록이 바뀔 때마다 다시 그린다 */
@@ -1257,30 +1311,176 @@
     }
   }
 
-  /* -------- map pins -------- */
-  function renderPins(){
-    var html = "";
-    for(var i=0;i<EMPS.length;i++){
-      var e = EMPS[i];
-      var showBubble = (!!e.bubble || e.id===selected) && ((e.id===selected) || (e.working && e.bubbleOn));
-      var bubbleText = e.working ? (e.bubble || "근무 중") : "잠깐 쉬는 중…";
-      html += '<button class="pin'+((e.id===selected)?" sel":"")+((e.working)?"":" rest")+((showBubble)?" show":"")+'" ' +
-        'data-emp="'+esc(e.id)+'" aria-label="'+esc(e.name)+' — '+(e.working?"일하는 중":"쉬는 중")+'" title="선택 · 길게 눌러 수정" ' +
-        'style="--c:'+e.av+';--dot:'+e.dot+'">' +
-        '<span class="p-ava">'+(e.tofu ? '<span class="tofu">ㄷ</span>' : esc(e.emoji))+'</span>' +
-        '<span class="p-dot"></span>' +
-        '<span class="p-name">'+esc(e.name)+'</span>' +
-        '<span class="p-short">'+esc(e.short)+'</span>' +
-        '<span class="bubble'+(e.side==="r"?" bubble-r":"")+'">'+esc(bubbleText)+'</span>' +
-      '</button>';
-    }
-    byId("pins").innerHTML = html;
-    layoutPins();
+  /* =====================================================================
+     귀여운 캐릭터 (인라인 SVG) — 테마 색은 CSS 변수(--c, --dot)로 칠한다
+     ===================================================================== */
+  var STAR = '<path d="M0 -3.4 L1 -1 L3.4 0 L1 1 L0 3.4 L-1 1 L-3.4 0 L-1 -1 Z"/>';
+
+  /* 비서 두부 — 노란 찹쌀떡 몸통에 ㄷ 마크, 눈·미소 */
+  function spriteTofu(){
+    return '<svg viewBox="0 0 48 58" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="24" cy="55" rx="11.5" ry="3" fill="rgba(58,48,80,.16)"/>' +
+      '<rect x="9.6" y="14" width="28.8" height="37" rx="13.6" fill="var(--c)" stroke="var(--dot)" stroke-width="1.6"/>' +
+      '<ellipse cx="18" cy="21.4" rx="5.4" ry="3.6" fill="#fff" opacity=".55"/>' +
+      '<rect x="4.2" y="30.4" width="7" height="5.4" rx="2.7" fill="var(--c)" stroke="var(--dot)" stroke-width="1.3"/>' +
+      '<rect x="36.8" y="30.4" width="7" height="5.4" rx="2.7" fill="var(--c)" stroke="var(--dot)" stroke-width="1.3"/>' +
+      '<ellipse cx="19.2" cy="28.8" rx="1.95" ry="2.35" fill="#4A3B2A"/>' +
+      '<ellipse cx="28.8" cy="28.8" rx="1.95" ry="2.35" fill="#4A3B2A"/>' +
+      '<circle cx="19.9" cy="28" r=".62" fill="#fff"/><circle cx="29.5" cy="28" r=".62" fill="#fff"/>' +
+      '<path d="M20.6 34.2 Q24 37.2 27.4 34.2" fill="none" stroke="#8A6520" stroke-width="1.7" stroke-linecap="round"/>' +
+      '<ellipse cx="14.2" cy="33.2" rx="2.7" ry="1.6" fill="#F0A29C" opacity=".5"/>' +
+      '<ellipse cx="33.8" cy="33.2" rx="2.7" ry="1.6" fill="#F0A29C" opacity=".5"/>' +
+      '<path d="M28.6 42.2 H20 V48.2 H28.6" fill="none" stroke="var(--dot)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>' +
+      '<g transform="translate(39.4 15.6) scale(.85)" fill="#F2C14E" opacity=".95">' + STAR + '</g>' +
+    '</svg>';
+  }
+  /* 동료 직원 — 동글동글 치비. 역할 이모지는 배지로, 표정·소품은 사람마다 다르게 */
+  function chibiExtra(k){
+    if(k === 1) return '<circle cx="10.4" cy="13.4" r="3.7" fill="var(--dot)" opacity=".7"/>' +
+                       '<circle cx="37.6" cy="13.4" r="3.7" fill="var(--dot)" opacity=".7"/>';
+    if(k === 2) return '<g fill="none" stroke="#5A5268" stroke-width="1.1" opacity=".8">' +
+                       '<circle cx="19.4" cy="21" r="4.3"/><circle cx="28.6" cy="21" r="4.3"/><path d="M23.7 21h.6"/></g>';
+    if(k === 3) return '<path d="M24 7.8 V4.4" stroke="var(--dot)" stroke-width="1.5" stroke-linecap="round"/>' +
+                       '<circle cx="24" cy="2.9" r="1.9" fill="var(--dot)"/>';
+    if(k === 4) return '<path d="M11.4 14.6 A12.8 12.8 0 0 1 36.6 14.6 Z" fill="var(--dot)" opacity=".9"/>' +
+                       '<rect x="10.4" y="13.6" width="27.2" height="3.6" rx="1.8" fill="var(--dot)"/>';
+    if(k === 5) return '<g transform="translate(14.8 10.2)">' +
+                       '<path d="M0 0 L-4.8 -3.1 L-4.8 3.1 Z" fill="var(--dot)"/>' +
+                       '<path d="M0 0 L4.8 -3.1 L4.8 3.1 Z" fill="var(--dot)"/>' +
+                       '<circle r="1.5" fill="#fff" opacity=".9"/></g>';
+    return '';
+  }
+  function spriteChibi(k){
+    k = k || 0;
+    var mouth = (k === 1 || k === 4)
+      ? '<ellipse cx="24" cy="26.2" rx="2.5" ry="1.9" fill="#8A4455" opacity=".8"/>'
+      : '<path d="M21 26 Q24 28.4 27 26" fill="none" stroke="#6B5E7A" stroke-width="1.5" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 48 58" aria-hidden="true" focusable="false">' +
+      '<ellipse cx="24" cy="55" rx="10.5" ry="2.9" fill="rgba(58,48,80,.16)"/>' +
+      '<rect x="17.6" y="46" width="4.8" height="7" rx="2.4" fill="var(--dot)" opacity=".5"/>' +
+      '<rect x="25.6" y="46" width="4.8" height="7" rx="2.4" fill="var(--dot)" opacity=".5"/>' +
+      '<rect x="11.8" y="28.2" width="24.4" height="20" rx="9.2" fill="var(--c)" stroke="var(--dot)" stroke-width="1.6"/>' +
+      '<rect x="6.8" y="32.6" width="6.4" height="5.2" rx="2.6" fill="var(--c)" stroke="var(--dot)" stroke-width="1.3"/>' +
+      '<rect x="34.8" y="32.6" width="6.4" height="5.2" rx="2.6" fill="var(--c)" stroke="var(--dot)" stroke-width="1.3"/>' +
+      '<circle cx="24" cy="20.6" r="13.2" fill="var(--c)" stroke="var(--dot)" stroke-width="1.6"/>' +
+      '<ellipse cx="19" cy="15" rx="4.6" ry="3.2" fill="#fff" opacity=".5"/>' +
+      '<ellipse cx="19.4" cy="21" rx="1.85" ry="2.25" fill="#3E3646"/>' +
+      '<ellipse cx="28.6" cy="21" rx="1.85" ry="2.25" fill="#3E3646"/>' +
+      '<circle cx="20.1" cy="20.2" r=".6" fill="#fff"/><circle cx="29.3" cy="20.2" r=".6" fill="#fff"/>' +
+      mouth +
+      '<ellipse cx="15" cy="25" rx="2.4" ry="1.5" fill="#F0A29C" opacity=".45"/>' +
+      '<ellipse cx="33" cy="25" rx="2.4" ry="1.5" fill="#F0A29C" opacity=".45"/>' +
+      chibiExtra(k) +
+    '</svg>';
+  }
+  var IND = '<span class="ind ind-work"><i></i><i></i><i></i></span><span class="ind ind-rest">☕</span>';
+
+  /* =====================================================================
+     자리 이동 — 데스크(일하는 중) · 탕비실(쉬는 중) · 회의실(두부 지시)
+     ===================================================================== */
+  var meetOn = false;
+  var BUBBLE = {};          /* id → {text, until} 잠깐 띄우는 말풍선 */
+  var PIN_EL = {};          /* id → 핀 요소. 위치 이동을 애니메이션하려면 요소가 유지돼야 한다 */
+  var meetTimers = [];
+  var MEET_ACKS = ["네, 들었어요!", "확인!", "바로 착수할게요", "네!", "알겠습니다"];
+
+  function empIndex(e){
+    for(var i=0;i<EMPS.length;i++){ if(EMPS[i] === e) return i; }
+    return 0;
+  }
+  function pantrySeat(e){
+    return PANTRY_SEATS[empIndex(e) % PANTRY_SEATS.length];
+  }
+  function meetSeat(e){
+    if(e.tofu) return MEET_SEATS[0];
+    var peers = EMPS.filter(function(x){ return !x.tofu; });
+    var i = peers.indexOf(e);
+    if(i < 0) i = 0;
+    return MEET_SEATS[1 + (i % (MEET_SEATS.length - 1))];
+  }
+  function pinZone(e){
+    if(meetOn && e.working) return "meet";
+    return e.working ? "work" : "rest";
+  }
+  function pinTarget(e){
+    if(meetOn && e.working) return meetSeat(e);
+    if(e.working) return (e.pos && isFinite(e.pos.x)) ? e.pos : {x:50, y:60};
+    return pantrySeat(e);
+  }
+  function zoneText(z){
+    return z === "rest" ? "쉬는 중" : (z === "meet" ? "회의 중" : "일하는 중");
   }
 
-  /* object-fit: cover 로 잘린 만큼을 역산해 배지를 원본 이미지 좌표에 정확히 붙인다.
-     잘린 영역 밖으로 나가는 배지는 카드 안쪽으로 붙여 화면 밖으로 나가지 않게 한다. */
-  function layoutPins(){
+  function applyPinClass(el){
+    el.className = (el.dataset.base || "pin") + (el._below ? " bub-below" : "") +
+      (el._moving ? " anim is-moving" : "");
+  }
+  function pinBase(e, narrow){
+    var zone = pinZone(e);
+    var ov = (BUBBLE[e.id] && BUBBLE[e.id].until > Date.now()) ? BUBBLE[e.id] : null;
+    var showBubble = !!ov || (e.id === selected) ||
+      (zone === "work" && e.working && e.bubbleOn && !!e.bubble);
+    return "pin" + (e.id === selected ? " sel" : "") + " mode-" + zone +
+      ((zone === "work" && !narrow) ? "" : " compact") +
+      (showBubble ? " show" : "") + (ov ? " talk" : "");
+  }
+
+  function syncPins(){
+    var box = byId("pins");
+    if(!box) return;
+    var alive = {}, i, e, el;
+    for(i=0;i<EMPS.length;i++){
+      e = EMPS[i];
+      alive[e.id] = 1;
+      el = PIN_EL[e.id];
+      if(!el){
+        el = document.createElement("button");
+        el.type = "button";
+        el.setAttribute("data-emp", e.id);
+        el.innerHTML = '<span class="ch"></span>' +
+          '<span class="tag"><i></i><span class="t-full"></span><span class="t-short"></span></span>' +
+          '<span class="bubble"></span>';
+        el._sig = ""; el._px = null; el._py = null;
+        box.appendChild(el);
+        PIN_EL[e.id] = el;
+      }
+      el.style.setProperty("--c", e.av);
+      el.style.setProperty("--dot", e.dot);
+      var acc = empIndex(e) % 6;
+      var sig = (e.tofu ? "t" : "c") + "|" + e.emoji + "|" + acc;
+      if(el._sig !== sig){
+        el._sig = sig;
+        var ch = el.querySelector(".ch");
+        ch.innerHTML = (e.tofu ? spriteTofu() : spriteChibi(acc)) + IND +
+          (e.tofu ? "" : '<span class="ch-badge">' + esc(e.emoji) + '</span>');
+      }
+      var zone = pinZone(e);
+      var ov = (BUBBLE[e.id] && BUBBLE[e.id].until > Date.now()) ? BUBBLE[e.id] : null;
+      var narrow = !!(byId("stage") && byId("stage").clientWidth < 760);
+      el.dataset.base = pinBase(e, narrow);
+      applyPinClass(el);
+      el.setAttribute("aria-pressed", e.id === selected ? "true" : "false");
+      el.setAttribute("aria-label", e.name + " — " + zoneText(zone));
+      el.title = "선택 · 길게 눌러 수정";
+      el.querySelector(".t-full").textContent = e.name;
+      el.querySelector(".t-short").textContent = e.short;
+      var bub = el.querySelector(".bubble");
+      var btext = ov ? ov.text : (e.working ? (e.bubble || "근무 중") : "잠깐 쉬는 중…");
+      if(bub.textContent !== btext) bub.textContent = btext;
+    }
+    for(var id in PIN_EL){
+      if(!PIN_EL.hasOwnProperty(id)) continue;
+      if(!alive[id]){
+        if(PIN_EL[id].parentNode) PIN_EL[id].parentNode.removeChild(PIN_EL[id]);
+        delete PIN_EL[id];
+      }
+    }
+  }
+
+  /* object-fit: cover 로 잘린 만큼을 역산해 캐릭터의 발을 원본 이미지 좌표에 붙인다.
+     캐릭터는 발끝 기준(translate(-50%,-100%))이라 위쪽으로 몸이 걸리고,
+     카드 밖으로 나가면 안쪽으로 당긴다. */
+  function layoutPins(anim){
     var stage = byId("stage");
     if(!stage) return;
     var W = stage.clientWidth, H = stage.clientHeight;
@@ -1297,22 +1497,129 @@
     var rw = iw * sc, rh = ih * sc;
     var ox = -(rw - W) * oxr;
     var oy = -(rh - H) * oyr;
+    var chw = Math.max(27, Math.min(56, Math.round(W * 0.047)));
+    stage.style.setProperty("--chw", chw + "px");
 
-    var nodes = byId("pins").children;
-    for(var i=0;i<nodes.length;i++){
+    var nodes = byId("pins").children, i, j;
+    var narrow = W < 760;
+    var list = [];
+    for(i=0;i<nodes.length;i++){
       var el = nodes[i];
       var e = emp(el.getAttribute("data-emp"));
-      var x = ox + rw * (e.pos.x / 100);
-      var y = oy + rh * (e.pos.y / 100);
-      var hw = el.offsetWidth / 2 + 4;
-      var hh = el.offsetHeight / 2 + 4;
-      var cx = Math.min(Math.max(x, hw), Math.max(hw, W - hw));
-      var cy = Math.min(Math.max(y, hh), Math.max(hh, H - hh));
-      el.style.left = cx.toFixed(1) + "px";
-      el.style.top  = cy.toFixed(1) + "px";
-      if(cy < 96) el.classList.add("bub-below");
-      else el.classList.remove("bub-below");
+      el.dataset.base = pinBase(e, narrow);
+      applyPinClass(el);
+      var p = pinTarget(e);
+      var x = ox + rw * (p.x / 100);
+      var y = oy + rh * (p.y / 100);
+      var w = el.offsetWidth, h = el.offsetHeight;
+      var hw = w / 2 + 3;
+      list.push({
+        el: el, e: e, w: w, h: h,
+        cx: Math.min(Math.max(x, hw), Math.max(hw, W - hw)),
+        cy: Math.min(Math.max(y, h + 4), Math.max(h + 4, H - 6)),
+        nx: 0
+      });
     }
+    /* 좁은 화면에서 이름표가 겹치면 좌우로 살짝만 벌린다 (발 위치는 그대로 읽힌다) */
+    for(var pass=0; pass<4; pass++){
+      for(i=0;i<list.length;i++){
+        for(j=i+1;j<list.length;j++){
+          var a = list[i], b2 = list[j];
+          var ax = a.cx + a.nx, bx = b2.cx + b2.nx;
+          var oxg = Math.min(ax + a.w/2, bx + b2.w/2) - Math.max(ax - a.w/2, bx - b2.w/2);
+          var oyg = Math.min(a.cy, b2.cy) - Math.max(a.cy - a.h, b2.cy - b2.h);
+          if(oxg > 1 && oyg > 1){
+            var push = Math.min(oxg / 2 + 1, 9);
+            if(ax <= bx){ a.nx -= push; b2.nx += push; }
+            else { a.nx += push; b2.nx -= push; }
+          }
+        }
+      }
+    }
+    for(i=0;i<list.length;i++){
+      var it = list[i], node = it.el;
+      var hw2 = it.w / 2 + 3;
+      var cx = Math.min(Math.max(it.cx + Math.max(-16, Math.min(16, it.nx)), hw2), Math.max(hw2, W - hw2));
+      var cy = it.cy;
+      var moved = (node._px === null) || Math.abs(cx - node._px) > 2 || Math.abs(cy - node._py) > 2;
+      if(anim && moved && node._px !== null){
+        node._moving = true;
+        applyPinClass(node);
+        void node.offsetWidth;       /* 전환을 먼저 세팅한 뒤 좌표를 바꿔 걷는 모션을 만든다 */
+      }
+      node._px = cx; node._py = cy;
+      node.style.left = cx.toFixed(1) + "px";
+      node.style.top  = cy.toFixed(1) + "px";
+      if(node._moving){
+        window.clearTimeout(node._mt);
+        node._mt = window.setTimeout(function(n2){
+          return function(){
+            n2._moving = false;
+            applyPinClass(n2);
+          };
+        }(node), 1000);
+      }
+      /* 말풍선: 위가 좁으면 아래로, 좌우로 넘치면 안쪽으로 당긴다 */
+      var bub = node.querySelector(".bubble");
+      if(bub){
+        var bh = bub.offsetHeight || 24;
+        var below = (cy - it.h - bh - 10) < (narrow ? 76 : 64);
+        if(below && (cy + bh + 16 > H)) below = false;
+        if(node._below !== below){ node._below = below; applyPinClass(node); }
+        var bw = bub.offsetWidth || 60;
+        var shift = 0;
+        if(cx - bw / 2 < 6) shift = 6 - (cx - bw / 2);
+        if(cx + bw / 2 + shift > W - 6) shift = (W - 6) - (cx + bw / 2);
+        bub.style.setProperty("--bsx", shift.toFixed(1) + "px");
+      }
+    }
+  }
+
+  function paint(){
+    syncPins();
+    layoutPins(false);
+  }
+  function say(id, text, ms){
+    var ttl = ms || 2600;
+    BUBBLE[id] = { text: text, until: Date.now() + ttl };
+    paint();
+    window.setTimeout(function(){
+      if(BUBBLE[id] && BUBBLE[id].until <= Date.now() + 40){
+        delete BUBBLE[id];
+        paint();
+      }
+    }, ttl + 60);
+  }
+  function clearMeeting(){
+    for(var i=0;i<meetTimers.length;i++) window.clearTimeout(meetTimers[i]);
+    meetTimers = [];
+  }
+  /* 두부에게 지시하면: 회의실 소집 → 지시 배분 → 각자 데스크로 복귀 */
+  function runMeeting(){
+    var lead = null;
+    for(var i=0;i<EMPS.length;i++){ if(EMPS[i].tofu){ lead = EMPS[i]; break; } }
+    if(!lead) return;
+    clearMeeting();
+    meetTimers.push(window.setTimeout(function(){
+      meetOn = true;                       /* 1단계 — 일하는 직원 모두 회의실로 */
+      syncPins();
+      layoutPins(true);
+    }, 120));
+    meetTimers.push(window.setTimeout(function(){
+      say(lead.id, "다들 회의실로! 방금 지시 배분할게요", 3000);   /* 2단계 — 두부 브리핑 */
+      var k = 0;
+      for(var j=0;j<EMPS.length;j++){
+        var e2 = EMPS[j];
+        if(e2.tofu || !e2.working) continue;
+        say(e2.id, MEET_ACKS[k % MEET_ACKS.length], 1700);
+        k++;
+      }
+    }, 1000));
+    meetTimers.push(window.setTimeout(function(){
+      meetOn = false;                      /* 3단계 — 지시 받은 직원은 각자 데스크로 */
+      syncPins();
+      layoutPins(true);
+    }, 3000));
   }
 
   /* 하단 바의 실제 높이를 재어 패널이 바 뒤로 숨지 않게 여백을 맞춘다 */
@@ -1392,10 +1699,15 @@
     if(!text) return;
     pushMsg({who:"me", text:text, time:nowTime()});
     var target = routeTarget(text);
+    var te = emp(target);
+    var meeting = !!(te.tofu && te.working);
+    if(meeting) runMeeting();          /* 두부에게 지시 → 회의실 소집 */
     window.setTimeout(function(){
       var e = emp(target);
       if(!e.working){
         pushMsg({who:target, text:"지금은 쉬는 중이에요. 출근 버튼을 눌러 주시면 바로 확인할게요.", time:nowTime()});
+      } else if(meeting){
+        pushMsg({who:target, text:"네 대표님, 다들 회의실로 모았어요. 지시 배분하고 각자 자리로 돌려보낼게요.", time:nowTime()});
       } else {
         pushMsg({who:target, text:keywordReply(target, text) || pickReply(target), time:nowTime()});
       }
@@ -1439,34 +1751,23 @@
   }
   function select(id){
     selected = id;
-    renderEmps();
-    renderPins();
-    updateBar();
-    if(termOpen) renderTerm();
+    refreshAll(false);
   }
   function toggleEmp(id){
     var e = emp(id);
     if(e === GHOST) return;
     e.working = !e.working;
     saveStaff();
-    renderEmps();
-    renderPins();
-    updateBar();
-    syncHeader();
-    if(termOpen) renderTerm();
-    pushMsg({ system:true, text:e.name + (e.working ? " 출근 처리했어요." : " 퇴근 처리했어요. 수고했어요!"), time:nowTime() });
+    refreshAll(true);
+    pushMsg({ system:true, text:e.name + (e.working ? " 출근 — 데스크로 복귀했어요." : " 퇴근 — 탕비실로 자리를 옮겼어요. 수고했어요!"), time:nowTime() });
   }
   function toggleAll(){
     var any = false;
     for(var i=0;i<EMPS.length;i++){ if(EMPS[i].working) any = true; }
     for(var j=0;j<EMPS.length;j++){ EMPS[j].working = !any; }
     saveStaff();
-    renderEmps();
-    renderPins();
-    updateBar();
-    syncHeader();
-    if(termOpen) renderTerm();
-    pushMsg({ system:true, text:any ? "전체 퇴근 완료 — 다들 수고했어요 👋" : "전체 출근 완료 — 파트를 다시 가동할게요.", time:nowTime() });
+    refreshAll(true);
+    pushMsg({ system:true, text:any ? "전체 퇴근 완료 — 다들 탕비실로 가서 쉬는 중이에요 👋" : "전체 출근 완료 — 각자 데스크로 복귀했어요.", time:nowTime() });
   }
 
   /* -------- tabs (세로 화면: 직원 / 전체 채팅) -------- */
@@ -1611,9 +1912,10 @@
   }
 
   if(!EMPS.some(function(x){ return x.id === selected; })) selected = EMPS[0] ? EMPS[0].id : "tofu";
+  saveStaff();                       /* v1 → v2 이전 결과를 바로 저장 */
   buildPickers();
   renderEmps();
-  renderPins();
+  syncPins();
   syncHeader();
   updateBar();
   renderChat();
@@ -1621,8 +1923,8 @@
   bind();
   applyView();
   syncBarSpace();
-  layoutPins();
-  window.addEventListener("load", function(){ applyView(); syncBarSpace(); layoutPins(); });
+  layoutPins(false);
+  window.addEventListener("load", function(){ applyView(); syncBarSpace(); layoutPins(false); });
 })();
 </script>
 <script>
