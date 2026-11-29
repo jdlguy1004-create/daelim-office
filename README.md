@@ -24,9 +24,34 @@ git push origin main:gh-pages
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 대시보드 본체 (반응형: 폴드 세로 = 위아래 배치, 데스크톱 = 좌우 배치) |
+| `status.json` | 실제 진행 현황 — 앱이 60초마다 읽어 직원 상태·말풍선·현황판에 반영 |
 | `manifest.webmanifest` | 앱 이름·아이콘·standalone 설정 |
 | `sw.js` | 오프라인 캐시용 서비스 워커 |
 | `icon-192.png`, `icon-512.png` | 앱 아이콘 |
+
+## 실제 진행 현황 (`status.json`)
+
+오피스 맵 위의 `실제 진행 현황` 줄과 직원 상태는 `status.json` 하나로 관리합니다.
+앱은 켤 때와 **60초마다** 이 파일을 읽고, `↻` 버튼으로 바로 당겨올 수 있어요.
+
+```jsonc
+{
+  "updated_at": "2026-11-29T15:05:00+09:00",
+  "summary": "맵 위 현황 줄에 표시되는 한 줄 요약",
+  "staff_updates": [
+    { "name": "비서 두부", "id": "tofu", "status": "working",
+      "task": "직원 카드의 업무 내용", "bubble": "맵 말풍선 (40자까지)" }
+  ],
+  "upcoming": [
+    { "when": "11/29 19:00", "what": "현황판 목록에 표시될 일정" }
+  ]
+}
+```
+
+- `status`: `working` 이면 데스크로, `resting` 이면 탕비실로 부드럽게 걸어갑니다.
+- `staff_updates` 는 `id`(tofu·shop·trip·plan·memo) 또는 `name` 으로 매칭합니다.
+  앱에서 직접 추가한 직원은 이 파일에 없어도 그대로 유지됩니다.
+- 파일을 고쳐서 `gh-pages`에 올리면 새로고침 없이 1분 안에 반영됩니다.
 
 ## 직원은 5명이 기본
 

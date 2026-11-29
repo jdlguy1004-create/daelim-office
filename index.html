@@ -162,6 +162,61 @@
   .map-live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(55,178,107,.16);animation:pulse 1.9s infinite;flex:none}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(55,178,107,.16)}50%{box-shadow:0 0 0 5px rgba(55,178,107,.06)}}
 
+  /* ---------- 실제 진행 현황 (status.json) ---------- */
+  .lb{
+    position:absolute;left:18px;top:66px;z-index:12;
+    width:min(500px,calc(100% - 36px));
+    display:flex;flex-direction:column;min-width:0;
+  }
+  .lb-bar{
+    display:flex;align-items:center;gap:6px;min-width:0;
+    background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.92);
+    border-radius:999px;padding:4px 5px 4px 10px;
+    box-shadow:0 8px 22px rgba(40,30,60,.12);backdrop-filter:blur(10px);
+  }
+  .lb-toggle{
+    flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+    background:none;border:0;padding:3px 0;margin:0;cursor:pointer;text-align:left;
+    font:inherit;color:inherit;
+  }
+  .lb-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex:none;
+    box-shadow:0 0 0 3px rgba(55,178,107,.16);animation:pulse 1.9s infinite}
+  .lb.off .lb-dot{background:#C9C2D6;box-shadow:none;animation:none}
+  .lb-title{flex:none;font-size:9.5px;font-weight:800;letter-spacing:-.2px;color:#3F3949;white-space:nowrap}
+  .lb-sum{flex:1;min-width:0;font-size:9.5px;font-weight:600;color:#8B8499;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-chev{flex:none;font-size:8px;color:#B3ACBF;transition:transform .18s;line-height:1}
+  .lb.open .lb-chev{transform:rotate(180deg)}
+  .lb-sync{
+    flex:none;display:inline-flex;align-items:center;gap:3px;
+    font:inherit;font-size:9px;font-weight:800;letter-spacing:-.2px;color:#5B4C86;
+    background:#F3F0F8;border:0;border-radius:999px;padding:4px 8px;cursor:pointer;white-space:nowrap;
+  }
+  .lb-sync:hover{background:#ECE6F8}
+  .lb-sync:active{transform:scale(.95)}
+  .lb-ico{display:inline-block;font-size:9.5px;line-height:1}
+  .lb.busy .lb-ico{animation:lb-spin .9s linear infinite}
+  @keyframes lb-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .lb-drawer{
+    display:none;margin-top:6px;overflow:hidden;
+    background:#FFFFFF;border:1px solid rgba(60,45,80,.08);
+    border-radius:14px;box-shadow:0 16px 40px rgba(40,30,60,.22);
+  }
+  .lb.open .lb-drawer{display:block;animation:rise .18s ease}
+  .lb-dhead{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .lb-dhead b{font-size:10.5px;font-weight:800;letter-spacing:-.2px}
+  .lb-dhead span{font-size:9px;color:#A29BB0;margin-left:auto;white-space:nowrap}
+  .lb-x{flex:none;width:18px;height:18px;border-radius:6px;border:0;background:#F3F0F8;color:#8B8499;
+    font-size:9px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .lb-dsum{padding:7px 10px 0;font-size:10px;font-weight:700;color:#4A4358;line-height:1.45;word-break:break-word}
+  .lb-list{max-height:min(38dvh,232px);overflow-y:auto;overscroll-behavior:contain;padding:5px 5px 6px}
+  .lb-item{display:flex;gap:7px;align-items:flex-start;padding:4px 6px;border-radius:9px}
+  .lb-item + .lb-item{border-top:1px dashed #EFEBF6}
+  .lb-when{flex:none;font-size:8.5px;font-weight:800;color:#5B4C86;background:#F3F0F8;
+    border-radius:6px;padding:2px 6px;white-space:nowrap;letter-spacing:-.2px}
+  .lb-what{font-size:10px;color:#4A4358;line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
+  .lb-empty{padding:8px 10px 10px;font-size:9.5px;color:#A29BB0}
+
   .pins{position:absolute;inset:0}
   .pin{
     position:absolute;left:0;top:0;transform:translate(-50%,-100%);
@@ -416,6 +471,8 @@
     .map-title b{font-size:11.5px}
     .map-title span{font-size:9px}
     .map-live{padding:7px 11px;font-size:9.5px}
+    .lb{left:16px;top:62px;width:min(470px,calc(100% - 32px))}
+    .lb-list{max-height:min(34dvh,214px)}
 
     .pin .tag{font-size:9px;max-width:104px}
 
@@ -459,6 +516,18 @@
     .map-title span{display:none}
     .map-live{padding:5px 9px;font-size:8.5px;gap:5px}
     .map-live i{width:5px;height:5px}
+    .lb{left:10px;top:48px;width:calc(100% - 20px)}
+    .lb-bar{padding:4px 4px 4px 9px;gap:5px}
+    .lb-title{font-size:9px}
+    .lb-sum{font-size:9px}
+    .lb-sync{font-size:8.5px;padding:4px 7px;gap:2px}
+    .lb-sync-t{display:none}
+    .lb-dhead{padding:7px 9px}
+    .lb-dhead b{font-size:10px}
+    .lb-dsum{font-size:9.5px;padding:6px 9px 0}
+    .lb-list{max-height:min(30dvh,180px);padding:4px 4px 5px}
+    .lb-when{font-size:8px;padding:2px 5px}
+    .lb-what{font-size:9.5px}
 
     .pin .tag{font-size:8.5px;max-width:88px;padding:0 5px}
     .pin .tag i{width:3px;height:3px}
@@ -671,7 +740,31 @@
             <span class="mt-ico">🍞</span>
             <div><b>대림 비서실</b><span>두부 본부 · 오피스 맵</span></div>
           </div>
-          <div class="map-live"><i></i>11월 28일 토요일</div>
+          <div class="map-live"><i></i><span id="mapDate">11월 29일 일요일</span></div>
+        </div>
+
+        <!-- 실제 진행 현황 — status.json 을 60초마다 동기화 -->
+        <div class="lb" id="lb">
+          <div class="lb-bar">
+            <button class="lb-toggle" id="lbToggle" type="button" aria-expanded="false" aria-controls="lbDrawer">
+              <i class="lb-dot"></i>
+              <b class="lb-title">실제 진행 현황</b>
+              <span class="lb-sum" id="lbSum">불러오는 중…</span>
+              <span class="lb-chev">▼</span>
+            </button>
+            <button class="lb-sync" id="lbSync" type="button" aria-label="지금 동기화">
+              <span class="lb-ico">↻</span><span class="lb-sync-t">동기화</span><span id="lbTime">--:--</span>
+            </button>
+          </div>
+          <div class="lb-drawer" id="lbDrawer" role="region" aria-label="실제 진행 현황 상세">
+            <div class="lb-dhead">
+              <b>실제 진행 현황</b>
+              <span id="lbSync2">동기화 --:--</span>
+              <button class="lb-x" id="lbClose" type="button" aria-label="닫기">✕</button>
+            </div>
+            <p class="lb-dsum" id="lbDsum">불러오는 중…</p>
+            <div class="lb-list" id="lbList"></div>
+          </div>
         </div>
         <div class="pins" id="pins"></div>
       </div>
@@ -1465,7 +1558,7 @@
       el.querySelector(".t-full").textContent = e.name;
       el.querySelector(".t-short").textContent = e.short;
       var bub = el.querySelector(".bubble");
-      var btext = ov ? ov.text : (e.working ? (e.bubble || "근무 중") : "잠깐 쉬는 중…");
+      var btext = ov ? ov.text : (e.working ? (e.bubble || "근무 중") : (e.bubbleOn && e.bubble ? e.bubble : "잠깐 쉬는 중…"));
       if(bub.textContent !== btext) bub.textContent = btext;
     }
     for(var id in PIN_EL){
@@ -1911,6 +2004,136 @@
     if(im && !im.complete){ im.addEventListener("load", schedule); }
   }
 
+  /* =====================================================================
+     실제 진행 현황 — status.json 을 60초마다 · ↻ 수동 동기화
+     ===================================================================== */
+  var LIVE = { url:"./status.json", timer:0, busy:false, ok:false, sum:"", items:[], when:"--:--", dataWhen:"" };
+
+  function fmtHM(d){
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function lbStamp(st){
+    var raw = st && st.updated_at ? new Date(st.updated_at) : null;
+    if(!raw || isNaN(raw.getTime())) return "";
+    return fmtHM(raw);
+  }
+  function lbOpen(on){
+    var lb = byId("lb");
+    if(!lb) return;
+    lb.classList.toggle("open", !!on);
+    var t = byId("lbToggle");
+    if(t) t.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  function liveRender(){
+    var sum = LIVE.sum || "상태 자료 없음";
+    byId("lbSum").textContent = sum;
+    byId("lbDsum").textContent = sum;
+    byId("lbTime").textContent = LIVE.when;
+    byId("lbSync2").textContent = "동기화: " + LIVE.when + (LIVE.dataWhen ? " · 자료 " + LIVE.dataWhen : "");
+    var html = "";
+    for(var i=0;i<LIVE.items.length;i++){
+      var it = LIVE.items[i] || {};
+      html += '<div class="lb-item"><span class="lb-when">' + esc(it.when || "--") + '</span>' +
+        '<span class="lb-what">' + esc(it.what || "") + '</span></div>';
+    }
+    byId("lbList").innerHTML = html || '<div class="lb-empty">예정된 항목이 없어요.</div>';
+  }
+
+  /* status.json 의 직원별 상태를 이름(또는 id)으로 매칭해 반영한다.
+     직접 추가한 직원은 목록에 없으므로 그대로 둔다. */
+  function liveApply(st){
+    var ups = (st && Array.isArray(st.staff_updates)) ? st.staff_updates : [];
+    var changed = false;
+    for(var i=0;i<ups.length;i++){
+      var u = ups[i];
+      if(!u || typeof u !== "object") continue;
+      var nm = String(u.name || u.staff || "").trim();
+      var sid = String(u.id || "").trim();
+      var e = null, j;
+      for(j=0;j<EMPS.length;j++){
+        if(sid && EMPS[j].id === sid){ e = EMPS[j]; break; }
+        if(!e && nm && EMPS[j].name === nm) e = EMPS[j];
+      }
+      if(!e || e === GHOST) continue;
+      var w = e.working;
+      if(u.status === "working") w = true;
+      else if(u.status === "resting" || u.status === "rest" || u.status === "off") w = false;
+      if(e.working !== w){ e.working = w; changed = true; }
+      var task = typeof u.task === "string" ? u.task.trim().slice(0,80) : "";
+      if(task && e.msg !== task){ e.msg = task; changed = true; }
+      var bub = typeof u.bubble === "string" ? u.bubble.trim().slice(0,40) : "";
+      if(bub && e.bubble !== bub){ e.bubble = bub; e.bubbleOn = true; changed = true; }
+    }
+    return changed;
+  }
+
+  function liveLoad(manual){
+    if(LIVE.busy) return;
+    LIVE.busy = true;
+    var lb = byId("lb");
+    if(lb) lb.classList.add("busy");
+    fetch(LIVE.url + "?t=" + Date.now(), { cache:"no-store", headers:{ "Accept":"application/json" } })
+      .then(function(r){
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function(st){
+        if(!st || typeof st !== "object") throw new Error("bad json");
+        LIVE.ok = true;
+        LIVE.sum = String(st.summary || "").slice(0,120);
+        LIVE.items = Array.isArray(st.upcoming) ? st.upcoming.slice(0,20) : [];
+        LIVE.dataWhen = lbStamp(st);
+        LIVE.when = nowTime();
+        if(lb) lb.classList.remove("off");
+        liveRender();
+        if(liveApply(st)) refreshAll(true);   /* 상태가 바뀌면 데스크 ↔ 탕비실로 걸어간다 */
+      })
+      .catch(function(){
+        LIVE.ok = false;
+        if(lb) lb.classList.add("off");
+        if(!LIVE.sum){
+          LIVE.sum = manual ? "연결 실패 · 잠시 후 다시 시도" : "연결 대기 · ↻ 눌러 다시 시도";
+          liveRender();
+        }
+      })
+      .then(function(){
+        LIVE.busy = false;
+        if(lb) lb.classList.remove("busy");
+      });
+  }
+
+  function liveStart(){
+    if(LIVE.timer) window.clearInterval(LIVE.timer);
+    LIVE.timer = window.setInterval(function(){ liveLoad(false); }, 60000);
+  }
+
+  function initLive(){
+    var lb = byId("lb");
+    if(!lb) return;
+    byId("lbToggle").addEventListener("click", function(){ lbOpen(!lb.classList.contains("open")); });
+    byId("lbClose").addEventListener("click", function(){ lbOpen(false); });
+    byId("lbSync").addEventListener("click", function(){ liveLoad(true); });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape" && lb.classList.contains("open")) lbOpen(false);
+    });
+    byId("stage").addEventListener("pointerdown", function(ev){
+      if(!lb.classList.contains("open")) return;
+      if(ev.target && ev.target.closest && ev.target.closest("#lb")) return;
+      lbOpen(false);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if(!document.hidden) liveLoad(false);   /* 앱으로 돌아오면 바로 최신으로 */
+    });
+    var md = byId("mapDate");
+    if(md){
+      var d = new Date();
+      md.textContent = (d.getMonth()+1) + "월 " + d.getDate() + "일 " + "일월화수목금토".charAt(d.getDay()) + "요일";
+    }
+    liveRender();
+    liveLoad(false);
+    liveStart();
+  }
+
   if(!EMPS.some(function(x){ return x.id === selected; })) selected = EMPS[0] ? EMPS[0].id : "tofu";
   saveStaff();                       /* v1 → v2 이전 결과를 바로 저장 */
   buildPickers();
@@ -1924,6 +2147,7 @@
   applyView();
   syncBarSpace();
   layoutPins(false);
+  initLive();
   window.addEventListener("load", function(){ applyView(); syncBarSpace(); layoutPins(false); });
 })();
 </script>
