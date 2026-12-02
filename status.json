@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-01T10:15:00+09:00",
-  "summary": "10시 학습 루프 완료(틱톡 세비야 7초 4회·발리 7회·테라스 7초 5회 좋아요1 댓글1) · 6~8초 원테이크 집중 및 캐러셀/11초 잠정 중단 · 오늘 11:30/12:00/18:00 화이트 원피스 예정",
+  "updated_at": "2026-12-02T10:35:00+09:00",
+  "summary": "10시 학습 루프 완료 — 유튜브 Shorts 세비야 8초가 조회 1,193·구독자 +6·좋아요 21로 첫 확산(같은 영상 틱톡 5회) · 틱톡 7일 조회 218(+76) · 인스타 4일째 조회 8·링크 클릭 0 · 쿠팡 이번 달 클릭 12·구매 0",
   "staff_updates": [
     {
       "name": "비서 두부",
       "id": "tofu",
       "status": "working",
-      "task": "10시 성과 학습 루프 반영 · 화이트 원피스 영상 선택 대기 · Flow 잔여 54크레딧",
-      "bubble": "6~8초 원테이크 포맷에 집중해요!"
+      "task": "10시 성과 학습 루프 반영 · 유튜브 Shorts 주 채널 승격 · 8초 상한 규칙 적용",
+      "bubble": "유튜브에서 세비야 영상이 1,193회 터졌어요!"
     },
     {
       "name": "쇼핑 매니저",
       "id": "shop",
       "status": "working",
-      "task": "인포크 yozum_yuna 개편 완료 · 쿠팡 파트너스 새 채널 4곳 등록 완료",
-      "bubble": "누적 판매 15만 원 달성 후 최종 승인"
+      "task": "쿠팡 파트너스 이번 달 클릭 12·구매 0 · 인포크 링크 통계는 유료 잠금(샘플 데이터만)",
+      "bubble": "링크 통계를 볼 수단이 없어 확인이 필요해요"
     },
     {
       "name": "교통 매니저",
@@ -27,45 +27,41 @@
       "name": "일정 매니저",
       "id": "plan",
       "status": "working",
-      "task": "오늘 틱톡 11:30 · 인스타 12:00 · 유튜브 18:00 화이트 원피스 예정",
-      "bubble": "12/2 5천원대 향템 3채널 예약 완료"
+      "task": "오늘 11:30 틱톡 · 12:00 인스타 · 18:00 유튜브 향템 / 12/3~9 예약 6편 운영",
+      "bubble": "이번 주 예약 업로드 순항 중"
     },
     {
       "name": "메모 리서치",
       "id": "memo",
       "status": "working",
-      "task": "인기 훅 리포트 & 학습 루프 2차 완료 (캐러셀·11초 중단, 6~8초 집중)",
-      "bubble": "인스타·유튜브·쿠팡은 다음 점검 재확인"
+      "task": "학습 루프 3차 완료(전 플랫폼 실측) · 제작 규칙 승격 3건 반영",
+      "bubble": "유튜브·틱톡 승자 포맷이 다르다는 걸 확인했어요"
     }
   ],
   "upcoming": [
     {
-      "when": "12/01 11:30 전",
-      "what": "화이트 홀터넥 원피스 영상 버전 선택 대기"
-    },
-    {
-      "when": "12/01 11:30",
-      "what": "틱톡 @yozum_yuna · 화이트 홀터넥 원피스 11초 (예약됨)"
-    },
-    {
-      "when": "12/01 12:00",
-      "what": "인스타 @yozum_yuna_s2 · 화이트 홀터넥 릴스 (업로드 예정)"
-    },
-    {
-      "when": "12/01 18:00",
-      "what": "유튜브 쇼츠 @yozum_yuna_S2 · 화이트 홀터넥 원피스 (예약됨)"
-    },
-    {
       "when": "12/02 11:30",
-      "what": "틱톡 @yozum_yuna · 5천원대 향템 v4 (예약 완료)"
+      "what": "틱톡 @yozum_yuna · 5천원대 데일리 향템 7초 (예약)"
     },
     {
       "when": "12/02 12:00",
-      "what": "인스타 @yozum_yuna_s2 · 5천원대 향템 v4 (예약 완료)"
+      "what": "인스타 @yozum_yuna_s2 · 5천원대 향템 카드뉴스 (예약)"
     },
     {
       "when": "12/02 18:00",
-      "what": "유튜브 쇼츠 @yozum_yuna_S2 · 5천원대 향템 v4 (예약 완료)"
+      "what": "유튜브 Shorts @yozum_yuna_S2 · 5천원대 향템 7초 (예약)"
+    },
+    {
+      "when": "12/03 08:00",
+      "what": "틱톡 · 겨울 입술 각질 립밤 7초 (예약)"
+    },
+    {
+      "when": "12/04~12/09",
+      "what": "틱톡 예약 5편 (연말파티·가습기·도시 야경·카멜코트·밤루틴, 각 7초)"
+    },
+    {
+      "when": "상시 LIVE",
+      "what": "인스타 ManyChat '체크' 자동 DM (연락처 1/25)"
     }
   ],
   "channel_cleanup": {
@@ -86,18 +82,33 @@
       "deleted": 0,
       "kept_public_scheduled": 5,
       "blocked": 1,
-      "note": "공개(모두)였던 3건만 '나만'으로 전환(나머지 15건은 이미 비공개). 햄스터폰 1건은 상업적 콘텐츠 표시로 웹 변경 불가, 프로필 그리드 미노출·조회 0."
+      "note": "공개(모두)였던 3건만 '나만'으로 전환. 햄스터폰 1건은 상업적 콘텐츠 표시로 웹 변경 불가."
     }
   },
   "kpi": {
     "instagram": {
       "followers": 8,
       "following": 22,
-      "posts": 1,
+      "posts": 2,
       "last_post": {
+        "url": "https://www.instagram.com/p/DgZ6ccdh1zZ/",
+        "posted_at": "2026-12-01T21:00+09:00",
+        "hours_elapsed": 13,
+        "impressions": 1,
+        "reach_accounts": 1,
+        "non_follower_reach": 1,
+        "likes": 0,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "profile_visits": 0,
+        "link_clicks": 0,
+        "follows": 0
+      },
+      "previous_post": {
         "url": "https://www.instagram.com/p/DgTy74Uo0JM/",
         "posted_at": "2026-11-29T11:51+09:00",
-        "hours_elapsed": 23,
+        "hours_elapsed": 95,
         "impressions": 8,
         "reach_accounts": 2,
         "non_follower_reach": 0,
@@ -107,7 +118,8 @@
         "shares": 0,
         "profile_visits": 0,
         "link_clicks": 0,
-        "follows": 0
+        "follows": 0,
+        "note": "11/30 이후 3일간 조회 +0"
       }
     },
     "manychat": {
@@ -115,22 +127,45 @@
       "auto_dm_runs": 1,
       "auto_dm_ctr": "100%",
       "status": "LIVE",
-      "note": "실행 1회는 대표 계정의 테스트 댓글·클릭으로 보임"
+      "note": "실행 1회는 대표 계정의 테스트 댓글·클릭으로 보임. 타인 계정 유입 0건."
     },
     "tiktok": {
       "followers_display": "3.8K",
-      "views_7d": 152,
-      "profile_views_7d": 43,
-      "likes_7d": 4,
+      "followers_7d": 96,
+      "followers_7d_change": "+22 (전일 74)",
+      "views_7d": 218,
+      "views_7d_change": "+76 (+53.5%)",
+      "profile_views_7d": 48,
+      "likes_7d": 5,
       "comments_7d": 6,
-      "shares_7d": 0,
-      "note": "10:10 수집 기준. 10:45 기존 공개 3건 비공개 전환으로 7일 지표는 다음 수집에서 달라질 수 있음",
+      "shares_7d": 1,
+      "note": "10:10 수집 기준. 게시물별 새 팔로워는 전부 0 → +22명은 기존 콘텐츠·프로필 유입으로 추정.",
       "recent_posts": [
+        {
+          "posted_at": "2026-12-01T11:30+09:00",
+          "format": "코디 영상 11초",
+          "title": "화이트 홀터넥 원피스",
+          "views": 8,
+          "likes": 0,
+          "comments": 0,
+          "avg_watch_s": 6.21,
+          "completion": "16.7%"
+        },
+        {
+          "posted_at": "2026-11-30T17:00+09:00",
+          "format": "코디 영상 7초",
+          "title": "세비야 노을빛 원피스",
+          "views": 5,
+          "likes": 0,
+          "comments": 0,
+          "avg_watch_s": 3.37,
+          "completion": "11.1%"
+        },
         {
           "posted_at": "2026-11-29T19:00+09:00",
           "format": "사진 캐러셀 6장",
           "title": "발리에서의 하루",
-          "views": 3,
+          "views": 7,
           "likes": 0,
           "comments": 0,
           "avg_watch_s": 6.35,
@@ -140,17 +175,17 @@
           "posted_at": "2026-11-29T01:38+09:00",
           "format": "셀카 루프 7초",
           "title": "햇살 좋은 날 테라스",
-          "views": 4,
-          "likes": 1,
+          "views": 7,
+          "likes": 2,
           "comments": 1,
-          "avg_watch_s": 19.97,
-          "completion": "90%"
+          "avg_watch_s": 15.23,
+          "completion": "68.8%"
         },
         {
           "posted_at": "2026-11-28T22:17+09:00",
           "format": "코디 영상 11초",
           "title": "크림 knit + 플리츠 스커트",
-          "views": 3,
+          "views": 4,
           "likes": 0,
           "comments": 0,
           "avg_watch_s": 8.89,
@@ -159,11 +194,47 @@
       ]
     },
     "youtube": {
-      "channel": "@CatPunch_S2 (윤아 | 요즘바구니)",
-      "public_videos": 0,
-      "private_videos": 12,
-      "scheduled": 2,
-      "note": "기존 12건 비공개 정리(11/30 09:44) · 오늘/내일 18:00 예약 2건만 유지 · 공개 RSS 0건"
+      "channel": "@yozum_yuna_S2 (윤아 | 요즘바구니)",
+      "subscribers": 8,
+      "top_post": {
+        "title": "세비야 노을빛 원피스 코디",
+        "posted_at": "2026-11-30T18:00+09:00",
+        "duration": "8초",
+        "views": 1193,
+        "views_48h": 1188,
+        "subscribers_gained": 6,
+        "likes": 21,
+        "comments": 0,
+        "stayed_to_watch": "17.5%",
+        "swiped_away": "82.5%",
+        "traffic": "Shorts 피드 1.1천 · YouTube 검색 35 · 기타 5",
+        "note": "조회 급증이 12/02 10:00~10:18에 집중"
+      },
+      "last_post": {
+        "title": "깔끔한 화이트 홀터넥 원피스",
+        "posted_at": "2026-12-01T18:00+09:00",
+        "duration": "12초",
+        "views": 12,
+        "average_view_rate": "230.2%",
+        "likes": 0,
+        "comments": 0
+      },
+      "scheduled": "12/02 18:00 향템 · 12/03 이후 예약 다수",
+      "note": "세비야 편이 첫 확산(구독자 +6 대부분 유입). 대시보드 '지난 28일 조회수 7'은 갱신 지연으로 실제와 불일치."
+    },
+    "affiliate": {
+      "inpock": {
+        "account": "moneysweet1 (베이직 플랜)",
+        "click_stats": "확인 불가 — 내 링크 분석이 유료 잠금, 화면은 '통계 샘플 데이터'"
+      },
+      "coupang_partners": {
+        "clicks_month": 12,
+        "purchases": 0,
+        "revenue_krw": 0,
+        "conversion": "0.00%",
+        "last_update": "2026-12-01",
+        "note": "링크별(채널 아이디) 구분 수치는 대시보드에 미표시"
+      }
     }
   }
 }
