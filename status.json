@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T08:20:00+09:00",
-  "summary": "08시 학습 루프 5차 완료 — 유튜브 Shorts 립밤 7초가 14시간에 조회 86·평균 조회율 146.3%·좋아요 2(같은 영상 인스타·틱톡 각 12의 7배) · 인스타 릴스 20시간 조회 12·비팔로워 83.3%·첫 좋아요 1 · 틱톡 립밤 24시간 12회·완주 35.3% · 팔로우·구독·링크 클릭 전환은 전 플랫폼 0 유지",
+  "updated_at": "2026-12-05T08:40:00+09:00",
+  "summary": "08시 학습 루프 6차 완료 — 인스타 거울 글램 릴스가 14시간에 조회 130·좋아요 11·첫 타계정 댓글(비팔로워 100%, 직전 최고 22의 6배) · 같은 영상이 유튜브 2회·틱톡 6회로 채널 우위가 소재별로 갈림 · 유튜브 립밤 115회(44시간) 계속 증가 · 틱톡 향템 v4에서 게시물별 새 팔로워 첫 1명 · 저장·공유·프로필 방문·링크 클릭 전환은 0 유지",
   "staff_updates": [
     {
       "name": "비서 두부",
       "id": "tofu",
       "status": "working",
-      "task": "08시 학습 루프 5차 수집 반영 · 제작 규칙·status·콘텐츠 현황판 갱신",
-      "bubble": "유튜브 립밤이 14시간에 86회, 인스타·틱톡의 7배예요!"
+      "task": "08시 학습 루프 6차 수집 반영 · 제작 규칙·status·콘텐츠 현황판 갱신",
+      "bubble": "인스타 거울 릴스가 14시간에 130회, 직전 최고의 6배예요!"
     },
     {
       "name": "쇼핑 매니저",
       "id": "shop",
       "status": "working",
-      "task": "쿠팡 파트너스 리포트 12/3 클릭 0·구매 0 · 홈 카드는 15·3에서 갱신 정지 · 인포크 잠금 유지",
-      "bubble": "링크 클릭 추적 수단 확인이 3일째 필요해요"
+      "task": "쿠팡 파트너스 리포트 12/04 클릭 0·구매 0 · 홈 카드는 15·3에서 갱신 정지 · 인포크 잠금 유지",
+      "bubble": "링크 클릭 추적 수단 확인이 4일째 필요해요"
     },
     {
       "name": "교통 매니저",
@@ -27,29 +27,25 @@
       "name": "일정 매니저",
       "id": "plan",
       "status": "working",
-      "task": "오늘 17:00 틱톡 연말파티 7초 · 18:00 인스타 릴스 게시 예정 / 12/5~12/9 예약 5편",
-      "bubble": "12/10 예약 1편이 17초로 걸려 있어요"
+      "task": "오늘 12:00 틱톡 가습기 7초 예약 · 18:00 인스타·유튜브 편 / 12/6~12/9 예약 4편",
+      "bubble": "12/10 예약 1편이 17초로 4일째 걸려 있어요"
     },
     {
       "name": "메모 리서치",
       "id": "memo",
       "status": "working",
-      "task": "제작 규칙 5차 갱신 · 유튜브 3편 연속 우위·생활 꿀템 소재 승격 · 11초·카드뉴스 제외 유지",
-      "bubble": "유튜브 상세 유지율은 본인 인증이 필요해요"
+      "task": "제작 규칙 6차 갱신 · 인스타 거울 셀카 포맷 승격 · 채널 순서 소재별 분리 · 틱톡 거울 전신 제외",
+      "bubble": "유튜브 스튜디오 채널 권한이 빠져 지표 수집이 막혔어요"
     }
   ],
   "upcoming": [
     {
-      "when": "12/04 17:00",
-      "what": "틱톡 @yozum_yuna · 연말 파티 거울 점검 7초 (예약)"
-    },
-    {
-      "when": "12/04 18:00",
-      "what": "인스타 @yozum_yuna_s2 · 연말 파티 릴스 (예약)"
-    },
-    {
       "when": "12/05 12:00",
-      "what": "틱톡 @yozum_yuna · 겨울 홈무드 가습기 7초 (예약)"
+      "what": "틱톡 @yozum_yuna · 겨울 방 습도(가습기) 7초 (예약)"
+    },
+    {
+      "when": "12/05 18:00",
+      "what": "인스타·유튜브 · 12/5 편 게시 (18:00 기준)"
     },
     {
       "when": "12/06 12:00",
@@ -69,7 +65,7 @@
     },
     {
       "when": "12/10 18:00",
-      "what": "틱톡 @yozum_yuna · 와인 한 잔 겨울 저녁 (17초 · 8초 상한 초과 확인 필요)"
+      "what": "틱톡 @yozum_yuna · 와인 한 잔 겨울 저녁 (17초 · 8초 상한 초과 4일째 확인 필요)"
     },
     {
       "when": "상시 LIVE",
@@ -78,16 +74,16 @@
   ],
   "channel_cleanup": {
     "youtube": {
-      "channel": "@CatPunch_S2 (윤아 | 요즘바구니)",
+      "channel": "@yozum_yuna_S2 (윤아 | 요즘바구니)",
       "date": "2026-11-30T09:44+09:00",
       "private_count": 12,
       "deleted": 0,
       "kept_scheduled": 2,
       "public_after": 0,
-      "note": "기존 동영상 1건 + Shorts 11건 비공개 전환. 공개 채널·RSS 피드 항목 0건 확인. 오늘/내일 18:00 예약 2건은 예약됨 유지."
+      "note": "기존 동영상 1건 + Shorts 11건 비공개 전환. 공개 채널·RSS 피드 항목 0건 확인. 예약 2건은 예약됨 유지."
     },
     "tiktok": {
-      "channel": "@moneysweet63",
+      "channel": "@yozum_yuna",
       "date": "2026-11-30T10:45+09:00",
       "private_count": 3,
       "already_private": 15,
@@ -101,122 +97,122 @@
     "instagram": {
       "followers": 8,
       "following": 22,
-      "posts": 5,
+      "posts": 6,
       "last_post": {
+        "url": "https://www.instagram.com/p/DghVvsqB6OR/",
+        "posted_at": "2026-12-04T18:00+09:00",
+        "hours_elapsed": 14,
+        "impressions": 130,
+        "reach_accounts": 110,
+        "non_follower_reach": 110,
+        "non_follower_share": "100%",
+        "likes": 11,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "profile_visits": 0,
+        "profile_activity": 0,
+        "link_clicks": 0,
+        "follows": 0,
+        "note": "연말 거울 글램 릴스 · 계정 첫 세 자리 조회(직전 최고 22의 6배) · @morethanourpast_2022 'Stunning my friend' 타 계정 첫 실댓글. 저장·공유·프로필 방문·팔로우는 모두 0."
+      },
+      "previous_post": {
         "url": "https://www.instagram.com/p/DgeHr7YhXcS/",
         "posted_at": "2026-12-03T12:00+09:00",
-        "hours_elapsed": 20,
+        "hours_elapsed": 44,
         "impressions": 12,
         "reach_accounts": 11,
-        "non_follower_reach": 10,
         "non_follower_share": "83.3%",
         "likes": 1,
         "comments": 0,
         "saves": 0,
         "shares": 0,
         "profile_visits": 0,
-        "link_clicks": 0,
         "follows": 0,
-        "note": "겨울 립밤 릴스 · 계정 릴스 최초의 좋아요 1"
+        "note": "겨울 립밤 릴스 · 전일 12회에서 24시간 동안 +0 정지"
       },
-      "previous_post": {
-        "url": "https://www.instagram.com/p/Dgbi8NmBpqQ/",
-        "posted_at": "2026-12-02T12:06+09:00",
-        "hours_elapsed": 44,
-        "impressions": 22,
-        "reach_accounts": 18,
-        "non_follower_reach": 21,
-        "non_follower_share": "95.2%",
-        "likes": 0,
-        "comments": 0,
-        "saves": 0,
-        "shares": 0,
-        "profile_visits": 0,
-        "link_clicks": 0,
-        "follows": 0,
-        "note": "향템 v4 · 전일 17회에서 +5"
-      },
+      "third_post_url": "https://www.instagram.com/p/Dgbi8NmBpqQ/",
+      "third_post_note": "향템 v4 · 68시간 조회 22(+0) · 비팔로워 95.2% · 저장·공유 0",
       "card_news": {
         "url": "https://www.instagram.com/p/Dgbh3y2I8xe/",
         "posted_at": "2026-12-02T11:57+09:00",
-        "hours_elapsed": 44,
-        "impressions": 5,
+        "hours_elapsed": 68,
+        "impressions": 7,
         "follower_share": "100%",
         "likes": 0,
         "comments": 0,
-        "note": "아우터 카드뉴스 · 전일 1회에서 +4, 반응 0 · 카드뉴스 신규 제작 중단 유지"
+        "note": "아우터 카드뉴스 · 전일 5회에서 +2, 반응 0 · 카드뉴스 신규 제작 중단 유지"
       },
-      "note": "닉네임 릴스 2편 연속 비팔로워 도달(83.3%·95.2%) · 팔로워 8명 변동 없음 · 외부 링크 클릭 0 · 팔로우 0"
+      "note": "팔로워 8명 변동 없음(130회 조회에도 팔로우 0) · 비팔로워 도달 3편 연속(83.3%·95.2%·100%) · 외부 링크 클릭 0"
     },
     "manychat": {
       "contacts": "1/25",
       "auto_dm_runs": 1,
       "auto_dm_ctr": "100%",
       "status": "LIVE",
-      "note": "자동화 2개 LIVE: '아우터' 트리거 Runs 0(2일 전 수정) / '체크' 트리거 Runs 1·CTR 100%(5일 전). Default Reply STOPPED. 지난 7일 링크 3건 발송(인기 링크 cardpoint.or.kr). 타인 계정 유입 5일째 0건."
+      "note": "자동화 2개 LIVE: '아우터' 트리거 Runs 0(3일 전 수정) / '체크' 트리거 Runs 1·CTR 100%(6일 전). Default Reply STOPPED. 지난 7일 링크 3건 발송(인기 링크 nhis.or.kr). 타인 계정 키워드 댓글 유입 6일째 0건 — 오늘 거울 릴스에 붙은 댓글은 키워드가 아니어서 DM이 발동하지 않음."
     },
     "tiktok": {
-      "followers_display": "3.8K",
-      "followers_7d": 104,
-      "followers_7d_change": "+43 (+70.5%)",
-      "views_7d": 252,
-      "views_7d_change": "+160 (+173.9%)",
-      "profile_views_7d": 41,
+      "followers_display": "3.9K",
+      "followers_7d": 106,
+      "followers_7d_change": "+41 (+63.1%)",
+      "views_7d": 248,
+      "views_7d_change": "+145 (+140.8%)",
+      "profile_views_7d": 40,
       "likes_7d": 6,
-      "comments_7d": 4,
+      "comments_7d": 2,
       "shares_7d": 1,
-      "note": "08:07 수집 기준 · 트래픽 개인 프로필 59.8%·추천 38.5%·검색 1.7% · 예상 리워드 $0.00. 게시물별 새 팔로워는 전부 0 → 7일 +43명은 기존 콘텐츠·프로필 유입으로 추정.",
+      "note": "08:15 수집 기준 · 트래픽 개인 프로필 50.6%·추천 48.3%·검색 1.1% · 예상 리워드 $0.00. 7일 +41명 중 게시물로 확인된 것은 향템 v4의 새 팔로워 1명(게시물별 새 팔로워 첫 0 탈출)이고 나머지는 기존 콘텐츠·프로필 유입으로 추정.",
       "recent_posts": [
+        {
+          "posted_at": "2026-12-04T17:00+09:00",
+          "format": "7초 거울 전신",
+          "title": "연말 파티 전, 마지막 거울 점검",
+          "views": 6,
+          "likes": 0,
+          "comments": 1,
+          "avg_watch_s": 2.45,
+          "completion": "0%",
+          "note": "15시간 · 전원 0:02 이탈 · 새 팔로워 0 → 거울 전신은 틱톡 부적합"
+        },
         {
           "posted_at": "2026-12-03T08:00+09:00",
           "format": "7초",
           "title": "겨울 입술 각질 (립밤)",
-          "views": 12,
-          "likes": 0,
+          "views": 16,
+          "likes": 1,
           "comments": 0,
-          "avg_watch_s": 4.22,
-          "completion": "35.3%",
-          "note": "주로 0:01에 이탈 · 새 팔로워 0"
+          "avg_watch_s": 3.72,
+          "completion": "28.6%",
+          "note": "48시간 · 주로 0:02 이탈 · 새 팔로워 0"
         },
         {
           "posted_at": "2026-12-02T11:30+09:00",
           "format": "7초",
           "title": "5천원대 향템 v4",
-          "views": 7,
+          "views": 10,
           "likes": 0,
           "comments": 0,
-          "avg_watch_s": 19.44,
-          "completion": "22.2%",
-          "note": "48시간 · 평균 시청 19.44초는 반복 재생"
+          "avg_watch_s": 14.05,
+          "completion": "15.4%",
+          "note": "72시간 · 새 팔로워 1 (게시물 첫 팔로워) · 평균 시청 14.05초는 반복 재생"
         },
         {
           "posted_at": "2026-12-01T11:30+09:00",
           "format": "코디 영상 11초",
           "title": "화이트 홀터넥 원피스",
-          "views": 12,
+          "views": 13,
           "likes": 0,
           "comments": 0,
-          "avg_watch_s": 5.26,
-          "completion": "12.5%"
+          "note": "전일 12에서 +1"
         },
         {
           "posted_at": "2026-11-30T17:00+09:00",
           "format": "코디 영상 7초",
           "title": "세비야 노을빛 원피스",
-          "views": 8,
-          "likes": 1,
-          "comments": 0,
-          "note": "첫 좋아요 1 발생"
-        },
-        {
-          "posted_at": "2026-11-29T01:38+09:00",
-          "format": "셀카 루프 7초",
-          "title": "햇살 좋은 날 테라스",
           "views": 9,
-          "likes": 2,
-          "comments": 1,
-          "avg_watch_s": 15.23,
-          "completion": "68.8%"
+          "likes": 1,
+          "comments": 0
         }
       ]
     },
@@ -227,45 +223,48 @@
         "title": "겨울 입술 각질 끝낸 립밤 하나",
         "posted_at": "2026-12-03T18:00+09:00",
         "duration": "7초",
-        "views": 86,
-        "views_public_display": 82,
-        "elapsed": "처음 14시간 10분",
-        "average_view_rate": "146.3%",
+        "views": 115,
+        "elapsed": "44시간",
         "likes": 2,
         "comments": 0,
-        "note": "같은 영상 인스타 12 · 틱톡 12의 7배. 평균 조회율 100% 초과는 7초 루프의 반복 재생."
+        "note": "24시간 86 → 44시간 115로 계속 증가 · 구독자 증가 0 · 평균 조회율은 스튜디오 권한 차단으로 수집 불가"
+      },
+      "latest_post": {
+        "title": "연말 파티 전 마지막 거울 점검",
+        "posted_at": "2026-12-04T18:00+09:00",
+        "views": 2,
+        "note": "같은 영상 인스타 130회의 1/65 — 거울·감성 소재는 유튜브가 밀어주지 않음"
       },
       "previous_post": {
         "title": "5천원대 니치향 무드 · 겨울 데일리 향수 루틴",
         "posted_at": "2026-12-02T18:00+09:00",
         "duration": "8초",
-        "views": 25,
-        "views_48h": 25,
+        "views": 28,
         "likes": 0,
         "comments": 0,
-        "note": "전일 18회에서 +7"
+        "note": "전일 25에서 +3"
       },
       "historic_best": {
         "title": "세비야 노을빛 원피스 코디",
         "posted_at": "2026-11-30T18:00+09:00",
         "views_display": "1.1천",
-        "views_48h": 13,
         "subscribers_gained": 6,
         "likes": 21,
-        "note": "48시간 창 종료 · 12/02 1,193 → 공개 표시 1.1천으로 내려감"
+        "note": "48시간 창 종료 후 1.1천 유지"
       },
       "channel_stats": {
-        "subscribers_28d_change": "+5",
-        "views_28d": "1.3천",
-        "watch_hours_28d": 1.1
+        "subscribers_28d_change": "수집 불가",
+        "views_28d": "수집 불가",
+        "watch_hours_28d": "수집 불가"
       },
-      "scheduled": "12/04 18:00 연말 파티 릴스 · 12/10 18:00 와인 한 잔(17초)",
-      "note": "영상별 계속 시청함/스와이프 이탈률은 스튜디오 본인 인증 요구로 수집 차단(인사이트 탭 백지). 대표님 인증 필요."
+      "scheduled": "12/10 18:00 와인 한 잔(17초)",
+      "note": "⚠️ 2026-12-05부터 스튜디오 접근 차단: studio.youtube.com/channel/UC__onMLn73p-UGK2r1sGNqw → '이 페이지를 볼 권한이 없습니다'. 현 세션은 정대림 채널(@정대림-c9v) 1개만 보유. 평균 조회율·유입·예약 화면 수집 불가, 공개 조회수·좋아요만 기록. 요즘바구니 채널 소유 Google 계정 재로그인 필요(어제의 본인 인증 차단과 별개)."
     },
     "affiliate": {
       "inpock": {
         "account": "moneysweet1 (베이직 플랜)",
-        "click_stats": "확인 불가 — 내 링크 분석이 유료 잠금"
+        "click_stats": "확인 불가 — 내 링크 분석이 유료 잠금(잠금 유지)",
+        "withdrawable_reward_krw": 0
       },
       "coupang_partners": {
         "clicks_report": 0,
@@ -274,8 +273,8 @@
         "purchases": 0,
         "revenue_krw": 0,
         "conversion": "0.00%",
-        "last_update": "2026-12-03",
-        "note": "기간별 리포트 2026.12.03~12.03 클릭 0. 홈 카드는 전일과 같은 15·3으로 갱신 정지 상태라 채택하지 않음. 링크별(채널 아이디) 구분 미표시."
+        "last_update": "2026-12-04",
+        "note": "기간별 리포트 2026.12.04~12.04 클릭 0. 홈 카드는 15·3으로 갱신 정지 상태라 채택하지 않음. 링크별(채널 아이디) 구분 미표시."
       }
     }
   }
