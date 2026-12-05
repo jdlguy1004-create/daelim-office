@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://jdlguy1004-create.github.io/daelim-office/ttoganjip/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF5E9'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%238E2A26' stroke-width='3'/%3E%3Cpath d='M32 14c-7.2 0-13 5.6-13 12.6 0 9 13 22.4 13 22.4s13-13.4 13-22.4C45 19.6 39.2 14 32 14z' fill='%238E2A26'/%3E%3Ccircle cx='32' cy='26.5' r='5' fill='%23FBF5E9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <title>또간집 맛집 지도</title>
 <style>
   :root{
@@ -166,6 +167,15 @@
   .tpin.win{background:#8E2A26}
   @media (prefers-color-scheme: dark){ .tpin{border-color:#17130F} }
   .tpin.on{box-shadow:0 0 0 4px rgba(142,42,38,.3),0 3px 9px -1px rgba(40,25,10,.65)}
+  .cmarkwrap{background:none;border:0}
+  .cmark{
+    display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;
+    background:#B08328;color:#FBF5E9;border:2px solid #FBF5E9;
+    font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:-.02em;
+    box-shadow:0 3px 10px -3px rgba(40,25,10,.6);
+  }
+  .cmark.win{background:#8E2A26}
+  @media (prefers-color-scheme: dark){ .cmark{border-color:#17130F} }
   .leaflet-popup-content-wrapper{background:var(--paper);color:var(--ink);border-radius:13px;box-shadow:0 12px 30px -14px rgba(30,18,8,.75)}
   .leaflet-popup-tip{background:var(--paper)}
   .leaflet-popup-content{margin:11px 13px;font-family:var(--body);line-height:1.4}
@@ -409,6 +419,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
 <script>
 (function(){
   "use strict";
@@ -828,7 +839,7 @@
 
   function select(id, opts){
     opts = opts || {};
-    var fly = !!opts.fly, sc = !!opts.scroll;
+    var fly = !!opts.fly, sc = !!opts.scroll, wantPopup = opts.popup !== false;
     var p = byId[id];
     if(!p) return;
     state.sel = id;
@@ -849,10 +860,16 @@
     if(mapObj){
       updatePinStyles();
       var mk = pins[id];
-      if(mk){
+      if(mk && wantPopup){
         if(fly){
-          mapObj.flyTo([p.lat, p.lng], Math.max(mapObj.getZoom(), 14), {duration: .9});
-          setTimeout(function(){ if(pins[id]) pins[id].openPopup(); }, 340);
+          mapObj.flyTo([p.lat, p.lng], Math.max(mapObj.getZoom(), 15), {duration: .9});
+          setTimeout(function(){
+            if(pinLayer.zoomToShowLayer){
+              pinLayer.zoomToShowLayer(mk, function(){ mk.openPopup(); });
+            }else{ mk.openPopup(); }
+          }, 980);
+        }else if(pinLayer.zoomToShowLayer){
+          pinLayer.zoomToShowLayer(mk, function(){ mk.openPopup(); });
         }else{
           mk.openPopup();
         }
@@ -911,9 +928,7 @@
 
   var allBtn = document.getElementById("dAll");
   if(allBtn) allBtn.addEventListener("click", function(){
-    var p = byId[state.sel];
-    if(mapObj && pinLayer){ fitAll(); }
-    if(p && pins[state.sel]) pins[state.sel].openPopup();
+    if(mapObj && pinLayer) fitAll();
   });
 
   document.querySelectorAll(".tab[data-tab]").forEach(function(t){
@@ -978,14 +993,30 @@
       maxZoom: 19,
       attribution: '지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(mapObj);
-    pinLayer = L.layerGroup().addTo(mapObj);
+    pinLayer = (L.markerClusterGroup ? L.markerClusterGroup({
+      maxClusterRadius: 46,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: true,
+      iconCreateFunction: function(c){
+        var n = c.getChildCount();
+        var size = n < 10 ? 30 : (n < 30 ? 36 : 42);
+        var win = false;
+        c.getAllChildMarkers().forEach(function(m){ if(m.options.winner) win = true; });
+        return L.divIcon({
+          className: "cmarkwrap",
+          html: '<span class="cmark' + (win ? " win" : "") + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + (n > 99 ? 10.5 : 11.5) + 'px">' + n + '</span>',
+          iconSize: L.point(size, size)
+        });
+      }
+    }) : L.layerGroup()).addTo(mapObj);
     mapObj.setView([36.2, 127.9], 6);
   }
 
   function fitAll(){
     if(!mapObj || !pinLayer) return;
     var pts = [];
-    pinLayer.eachLayer(function(m){ pts.push(m.getLatLng()); });
+    for(var id in pins) pts.push(pins[id].getLatLng());
     if(!pts.length) return;
     try{
       mapObj.fitBounds(L.latLngBounds(pts), {padding: [26, 26], maxZoom: 13, animate: false});
@@ -1001,11 +1032,12 @@
       var m = L.marker([p.lat, p.lng], {
         icon: pinIcon(p, p.id === state.sel),
         title: p.n,
+        winner: !!p.c,
         zIndexOffset: p.c ? 1000 : 0,
         riseOnHover: true
       });
       m.bindPopup(popupHTML(p), {maxWidth: 250, closeButton: true});
-      m.on("click", function(){ select(p.id, {fly: false, scroll: false}); });
+      m.on("click", function(){ select(p.id, {fly: false, scroll: false, popup: false}); });
       m.addTo(pinLayer);
       pins[p.id] = m;
     });
@@ -1024,7 +1056,7 @@
   paintCounts();
   paintProgress();
   render();
-  select(state.sel, {fly: false, scroll: false});
+  select(state.sel, {fly: false, scroll: false, popup: false});
 })();
 </script>
 </body>
