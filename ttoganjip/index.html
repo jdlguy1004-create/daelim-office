@@ -984,16 +984,9 @@
       '</div>';
   }
 
-  function initMap(){
-    if(typeof L === "undefined") return;
-    var box = document.getElementById("map");
-    if(!box) return;
-    mapObj = L.map(box, {scrollWheelZoom: false, worldCopyJump: true});
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(mapObj);
-    pinLayer = (L.markerClusterGroup ? L.markerClusterGroup({
+  function makePinGroup(){
+    if(!L.markerClusterGroup) return L.layerGroup();
+    return L.markerClusterGroup({
       maxClusterRadius: 46,
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
@@ -1009,7 +1002,19 @@
           iconSize: L.point(size, size)
         });
       }
-    }) : L.layerGroup()).addTo(mapObj);
+    });
+  }
+
+  function initMap(){
+    if(typeof L === "undefined") return;
+    var box = document.getElementById("map");
+    if(!box) return;
+    mapObj = L.map(box, {scrollWheelZoom: false, worldCopyJump: true});
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(mapObj);
+    paintPins();
     mapObj.setView([36.2, 127.9], 6);
   }
 
@@ -1024,8 +1029,8 @@
   }
 
   function paintPins(){
-    if(!mapObj || !pinLayer) return;
-    pinLayer.clearLayers();
+    if(!mapObj) return;
+    var group = makePinGroup();
     pins = {};
     filtered().forEach(function(p){
       if(typeof p.lat !== "number" || typeof p.lng !== "number") return;
@@ -1038,9 +1043,12 @@
       });
       m.bindPopup(popupHTML(p), {maxWidth: 250, closeButton: true});
       m.on("click", function(){ select(p.id, {fly: false, scroll: false, popup: false}); });
-      m.addTo(pinLayer);
+      group.addLayer(m);
       pins[p.id] = m;
     });
+    if(pinLayer) mapObj.removeLayer(pinLayer);
+    pinLayer = group;
+    mapObj.addLayer(pinLayer);
     fitAll();
   }
 
