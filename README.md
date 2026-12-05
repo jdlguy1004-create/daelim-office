@@ -87,3 +87,9 @@ git push origin main:gh-pages
 - **기본값 복원**: 수정 화면 아래 **기본값 복원** → 처음 5명으로 되돌립니다.
 - 새 직원의 자리는 비어 있는 데스크로 자동 배치되고, 원하면 데스크 5곳 중에서 고를 수 있습니다.
   (탕비실·회의실 자리는 근무 상태에 따라 자동으로 정해집니다.)
+
+## 다른 페이지
+
+- `ttoganjip/` — **또간집 맛집 지도** 공개 페이지(전국 243곳, Leaflet 지도). 이 대시보드와는 별개 페이지입니다.
+  주소: https://jdlguy1004-create.github.io/daelim-office/ttoganjip/
+  (`main`과 `gh-pages` 양쪽에 함께 두어야 `main`을 `gh-pages`로 밀 때도 지워지지 않습니다.)
